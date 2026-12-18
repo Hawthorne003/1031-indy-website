@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1031 Indy | Ken Fletcher, 1031 exchanges into Indianapolis</title>
-<meta name="description" content="Ken Fletcher helps investors exchange into Indianapolis rental property. Your short list, ready on day 0. Roots Realty Co. / @properties Indiana.">
+<title>Ken Fletcher | 1031 Indy, exchanges into Indianapolis</title>
+<meta name="description" content="Ken Fletcher helps investors exchange into Indianapolis rental property, with a short list ready on day 0. Roots Realty Co. / @properties Indiana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -15,50 +15,122 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav container">
-  <a class="wordmark" href="/">1031 Indy <span>Ken Fletcher</span></a>
+  <a class="wordmark" href="/">Ken Fletcher <span>1031 Indy</span></a>
   <nav aria-label="Main">
-    <a href="#clock">The clock</a>
-    <a href="#from-afar">Buying from afar</a>
-    <a href="#neighborhoods">Neighborhoods</a>
-    <a href="#about">About Ken</a>
+    <a href="#about">About</a>
+    <a href="#how">How it works</a>
+    <a href="#tools">1031 clock</a>
+    <a href="#stories">Deals</a>
+    <a href="#letter">RE: Indy</a>
   </nav>
-  <a class="btn btn--quiet nav__cta" href="mailto:ken@atpropertiesind.com?subject=Starting%20a%201031%20search">Email Ken</a>
+  <a class="btn nav__cta" href="#tools">Let’s talk</a>
 </header>
 
 <main id="main">
 
 <section class="hero container" aria-labelledby="hero-title">
-  <div class="hero__text">
-    <h1 id="hero-title">Your short list, ready on day&nbsp;0.</h1>
-    <p class="hero__lead">I’m Ken Fletcher, and I help investors exchange into Indianapolis rental property.</p>
-    <form class="signup" data-endpoint="" novalidate>
-      <label for="hero-email">Get RE: Indy, my monthly investor letter</label>
-      <div class="signup__row">
-        <input id="hero-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-        <button class="btn" type="submit">Subscribe</button>
-      </div>
-      <p class="signup__help" id="hero-email-help" aria-live="polite"></p>
-    </form>
-    <a class="textlink" href="mailto:ken@atpropertiesind.com?subject=Start%20my%20short%20list">Or start your short list with me now</a>
-  </div>
-  <figure class="photo photo--ken" data-slot="ken-hero" data-alt="Ken Fletcher outside a brick duplex in Indianapolis">
-    <figcaption class="slot-note">Photo of Ken goes here. Portrait, 4 by 5, outside a real Indianapolis building.</figcaption>
+  <figure class="photo photo--hero" data-slot="ken-hero" data-alt="Ken Fletcher outside a brick building in Indianapolis">
+    <figcaption class="slot-note">Photo of Ken goes here. Warm, relaxed, outside a real Indianapolis building.</figcaption>
   </figure>
-  <ol class="minitrack" aria-label="The 1031 exchange timeline">
-    <li><span class="mono">Day 0</span> Your sale closes</li>
-    <li><span class="mono">Day 45</span> Replacement property identified in writing</li>
-    <li><span class="mono">Day 180</span> You close</li>
-  </ol>
+  <div class="hero__text">
+    <p class="hero__who">Ken Fletcher, Indianapolis 1031 agent</p>
+    <h1 id="hero-title">Your 1031 into Indy. On time.</h1>
+    <p class="hero__lead">Your Indianapolis short list, ready the day your sale closes.</p>
+    <a class="btn" href="#how">See how it works</a>
+  </div>
 </section>
 
-<section class="clock" id="clock" aria-labelledby="clock-title">
-  <div class="clock__stick">
-    <div class="container clock__inner">
-      <div class="clock__head">
-        <h2 id="clock-title">Day 45 comes fast.</h2>
+<section class="tools container" id="tools" aria-label="Start here">
+  <article class="card card--clock">
+    <div class="card__top">
+      <h2>Check your 1031 dates</h2>
+      <p class="card__meta">About 30 seconds</p>
+    </div>
+    <p>Enter the day your sale closes. See your day 45 and day 180 dates.</p>
+    <form class="dates" novalidate>
+      <label for="close-date">Sale closing date</label>
+      <div class="dates__row">
+        <input id="close-date" name="close" type="date" required>
+        <button class="btn" type="submit">Show my dates</button>
+      </div>
+      <p class="dates__help" id="close-date-help" aria-live="polite"></p>
+    </form>
+    <dl class="dates__out" hidden>
+      <div><dt>Identify by, day 45</dt><dd class="mono" data-out="45"></dd></div>
+      <div><dt>Close by, day 180</dt><dd class="mono" data-out="180"></dd></div>
+    </dl>
+    <p class="card__fine">Calendar days, weekends and holidays included. Day 180 ends sooner if your tax return is due first. General math, not tax advice; confirm with your intermediary.</p>
+  </article>
+
+  <article class="card card--list">
+    <div class="card__top">
+      <h2>Start your short list</h2>
+      <p class="card__meta">About 2 minutes</p>
+    </div>
+    <p>Tell me what you’re selling and what you want next. I’ll reply myself.</p>
+    <form class="lead" name="short-list" method="POST" data-netlify="true" netlify-honeypot="company" data-endpoint="/" novalidate>
+      <input type="hidden" name="form-name" value="short-list">
+      <p class="visually-hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div class="lead__grid">
+        <label>First name<input name="name" autocomplete="given-name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Where you’re selling<input name="selling" placeholder="City and property type"></label>
+        <label>Sale closing<select name="timing"><option value="">Pick one</option><option>Not listed yet</option><option>Under contract</option><option>Already closed</option></select></label>
+        <label class="lead__wide">Looking for<select name="target"><option value="">Pick one</option><option>Duplex</option><option>Small multifamily</option><option>Small commercial</option><option>Not sure yet</option></select></label>
+      </div>
+      <button class="btn" type="submit">Send to Ken</button>
+      <p class="lead__help" id="lead-help" aria-live="polite"></p>
+    </form>
+  </article>
+</section>
+
+<section class="stories container" id="stories" aria-labelledby="stories-title">
+  <h2 id="stories-title">Different markets. Same clock.</h2>
+  <div class="stories__grid">
+    <article class="story">
+      <figure class="photo photo--story" data-slot="story-1" data-alt="The replacement property from this exchange"><figcaption class="slot-note">Photo of the property</figcaption></figure>
+      <h3><span class="fill">Deal title, shared with permission</span></h3>
+      <p><span class="fill">Where they sold, what they bought, how the dates went</span></p>
+    </article>
+    <article class="story">
+      <figure class="photo photo--story" data-slot="story-2" data-alt="The replacement property from this exchange"><figcaption class="slot-note">Photo of the property</figcaption></figure>
+      <h3><span class="fill">Deal title, shared with permission</span></h3>
+      <p><span class="fill">Where they sold, what they bought, how the dates went</span></p>
+    </article>
+    <article class="story">
+      <figure class="photo photo--story" data-slot="story-3" data-alt="The replacement property from this exchange"><figcaption class="slot-note">Photo of the property</figcaption></figure>
+      <h3><span class="fill">Deal title, shared with permission</span></h3>
+      <p><span class="fill">Where they sold, what they bought, how the dates went</span></p>
+    </article>
+  </div>
+</section>
+
+<section class="about container" id="about" aria-labelledby="about-title">
+  <div class="about__text">
+    <h2 id="about-title">I’m Ken Fletcher.</h2>
+    <p><span class="fill">Two or three sentences in your words: how you got into investing, why Indianapolis, how you work.</span></p>
+    <p>I’m the agent on your purchase. I work alongside your intermediary and tax advisor, and I’m on the ground when you can’t be.</p>
+    <p class="about__stat"><span class="fill">One real fact set large, like years in Indy</span></p>
+  </div>
+  <figure class="photo photo--about" data-slot="ken-about" data-alt="Ken Fletcher walking a duplex"><figcaption class="slot-note">Second photo of Ken, at work on a property</figcaption></figure>
+</section>
+
+<section class="reviews container" aria-labelledby="reviews-title">
+  <h2 id="reviews-title">What working together feels like.</h2>
+  <blockquote class="review">
+    <p><span class="fill">A real client review, copied word for word, with permission</span></p>
+    <footer><span class="fill">Reviewer name</span> <span class="fill">Google rating and review count</span></footer>
+  </blockquote>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="how__stick">
+    <div class="container how__inner">
+      <div class="how__head">
+        <h2 id="how-title">Day 45 comes fast.</h2>
         <p>It’s a quarter of the way to day 180. So my search starts before your sale closes.</p>
       </div>
-      <div class="clock__counter mono" aria-hidden="true"><span class="clock__day">Day 180</span></div>
+      <div class="how__counter mono" aria-hidden="true"><span class="how__day">Day 180</span></div>
       <div class="track" aria-hidden="true">
         <div class="track__pre"></div>
         <div class="track__bar"><div class="track__fill"></div></div>
@@ -67,95 +139,61 @@
         <span class="track__mark track__mark--180 mono">180</span>
       </div>
       <ol class="stages">
-        <li class="stage" data-stage="0">
-          <p class="stage__when mono">Before day 0</p>
-          <h3>The search starts</h3>
-          <p>While your sale is pending, I walk buildings and run numbers.</p>
+        <li class="stage">
+          <p class="stage__when mono"><span class="stage__n">01</span> Before day 0</p>
+          <h3>Start before you sell</h3>
+          <p>While your sale is pending, I walk buildings and run real numbers.</p>
         </li>
-        <li class="stage" data-stage="1">
-          <p class="stage__when mono">Day 0 to 45</p>
+        <li class="stage">
+          <p class="stage__when mono"><span class="stage__n">02</span> Day 0 to 45</p>
           <h3>Pick and identify</h3>
-          <p>Video walkthroughs, honest numbers, and your identification in writing, on time.</p>
+          <p>Video walkthroughs of the short list, then your identification in writing, on time.</p>
         </li>
-        <li class="stage" data-stage="2">
-          <p class="stage__when mono">Day 45 to 180</p>
-          <h3>Close it out</h3>
+        <li class="stage">
+          <p class="stage__when mono"><span class="stage__n">03</span> Day 45 to 180</p>
+          <h3>Inspect and close</h3>
           <p>Inspections, title, closing, and an introduction to a local property manager.</p>
         </li>
       </ol>
-      <p class="clock__fine">General rules, not advice. The period also ends at your tax return due date if that’s sooner. Confirm details with your intermediary and tax advisor.</p>
     </div>
   </div>
 </section>
 
-<section class="afar container" id="from-afar" aria-labelledby="afar-title">
-  <div class="afar__head">
-    <h2 id="afar-title">You may never walk the building. I will.</h2>
-    <p>Most of my buyers live out of state. Here’s what I handle on the ground.</p>
-  </div>
-  <figure class="photo photo--wide" data-slot="ken-walkthrough" data-alt="Ken filming a video walkthrough inside a duplex">
-    <figcaption class="slot-note">Photo of Ken on a walkthrough goes here. Landscape, 3 by 2.</figcaption>
-  </figure>
-  <ul class="afar__list">
-    <li><h3>Video walkthroughs</h3><p>Every room, the basement, the roof, the block. Live or recorded.</p></li>
-    <li><h3>Real numbers</h3><p>Rents, repairs, vacancy, and taxes as they are, not as the listing says.</p></li>
-    <li><h3>Inspections to closing</h3><p>I meet the inspector, work with title, and keep everyone on your dates.</p></li>
-    <li><h3>Management</h3><p>Introductions to local property managers before you own the place.</p></li>
-  </ul>
-</section>
-
-<section class="hoods container" id="neighborhoods" aria-labelledby="hoods-title">
-  <h2 id="hoods-title">Four neighborhoods I know street by street.</h2>
-  <figure class="photo photo--hood" data-slot="hood-street" data-alt="A street of older brick buildings on the Near Eastside">
-    <figcaption class="slot-note">Your photo of a real building in one of these four. Portrait, 3 by 4.</figcaption>
-  </figure>
-  <ul class="hoods__list">
-    <li><h3>Fountain Square</h3><p><span class="fill">Your note on the buildings here</span></p></li>
-    <li><h3>Bates Hendricks</h3><p><span class="fill">Your note on the buildings here</span></p></li>
-    <li><h3>Mapleton Fall Creek</h3><p><span class="fill">Your note on the buildings here</span></p></li>
-    <li><h3>Near Eastside</h3><p><span class="fill">Your note on the buildings here</span></p></li>
-  </ul>
-</section>
-
-<section class="proof container" id="about" aria-labelledby="proof-title">
-  <div class="proof__head">
-    <h2 id="proof-title">Why investors trust me with the clock.</h2>
-    <p>I’m the agent on your purchase. I work alongside your intermediary and tax advisor.</p>
-  </div>
-  <dl class="proof__facts">
-    <div><dt>Exchanges and purchases</dt><dd><span class="fill">Real count of deals closed or evaluated</span></dd></div>
-    <div><dt>Time in Indianapolis</dt><dd><span class="fill">Years living and working here</span></dd></div>
-    <div><dt>In a client’s words</dt><dd><span class="fill">A real review, shared with permission</span></dd></div>
-  </dl>
-</section>
-
-<section class="letter" id="re-indy" aria-labelledby="letter-title">
-  <div class="container letter__inner">
-    <div>
-      <h2 id="letter-title">RE: Indy, once a month.</h2>
-      <p>Indianapolis market data and multifamily opportunities, with my honest take.</p>
-    </div>
-    <form class="signup signup--night" data-endpoint="" novalidate>
-      <label for="letter-email">Email address</label>
-      <div class="signup__row">
-        <input id="letter-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-        <button class="btn" type="submit">Subscribe</button>
-      </div>
-      <p class="signup__help" id="letter-email-help" aria-live="polite"></p>
-    </form>
+<section class="cta container" aria-labelledby="cta-title">
+  <h2 id="cta-title">What would you like to figure out first?</h2>
+  <div class="cta__actions">
+    <a class="btn" href="#tools">Check my 1031 dates</a>
+    <a class="btn btn--quiet" href="#tools">Start my short list</a>
+    <a class="textlink" href="mailto:ken@atpropertiesind.com">Or just email me</a>
   </div>
 </section>
 
 </main>
 
-<footer class="foot container">
-  <div class="foot__who">
-    <p class="foot__name">Ken Fletcher</p>
-    <p>Roots Realty Co. / @properties Indiana</p>
-    <p>Indiana license <span class="fill">license number</span></p>
-    <p><a href="mailto:ken@atpropertiesind.com">ken@atpropertiesind.com</a></p>
+<footer class="foot" id="letter">
+  <div class="container foot__top">
+    <div class="foot__bio">
+      <p class="foot__name">Ken Fletcher</p>
+      <p>I help investors exchange into Indianapolis duplexes, small multifamily, and small commercial property.</p>
+    </div>
+    <form class="signup" data-endpoint="" novalidate>
+      <p class="signup__title">RE: Indy.</p>
+      <p class="signup__sub">Monthly Indianapolis market data and multifamily opportunities, with my take.</p>
+      <label class="visually-hidden" for="letter-email">Email address</label>
+      <div class="signup__row">
+        <input id="letter-email" name="email" type="email" autocomplete="email" required placeholder="Email address">
+        <button class="btn" type="submit">Subscribe</button>
+      </div>
+      <p class="signup__help" id="letter-email-help" aria-live="polite"></p>
+    </form>
   </div>
-  <p class="foot__fine">I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Nothing here is tax or legal advice. Talk with your own tax advisor and intermediary about your exchange. Equal Housing Opportunity.</p>
+  <div class="container foot__cols">
+    <div><p class="foot__head">Start here</p><a href="#tools">Check your 1031 dates</a><a href="#tools">Start your short list</a></div>
+    <div><p class="foot__head">Learn</p><a href="#how">How it works</a><a href="#stories">Deals</a><a href="#letter">RE: Indy</a></div>
+    <div><p class="foot__head">Connect</p><a href="mailto:ken@atpropertiesind.com">ken@atpropertiesind.com</a><span class="fill">Phone</span></div>
+    <div><p class="foot__head">Legal</p><span>Roots Realty Co. / @properties Indiana</span><span>Indiana license <span class="fill">number</span></span><span class="fill">Office address</span><span>Equal Housing Opportunity</span></div>
+  </div>
+  <p class="container foot__fine">I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Nothing here is tax or legal advice. Talk with your own tax advisor and intermediary about your exchange.</p>
 </footer>
 
 <script src="site.js" defer></script>

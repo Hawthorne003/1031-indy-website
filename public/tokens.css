@@ -13,6 +13,6 @@
   --color-rule: oklch(80% 0.018 80); --color-night: oklch(24% 0.06 258); --color-night-2: oklch(31% 0.06 258); --color-night-ink: oklch(95% 0.009 85); --color-night-muted: oklch(78% 0.03 250);
   --color-accent: oklch(86% 0.165 95); --color-accent-ink: oklch(26% 0.065 258); --color-focus: oklch(55% 0.16 255);
   --font-display: "Archivo", ui-sans-serif, sans-serif; --font-body: "Public Sans", ui-sans-serif, sans-serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace;
-  --radius-card: 2px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --radius-card: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.01em; --radius-input: 2px;
 }
