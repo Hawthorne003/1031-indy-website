@@ -65,9 +65,9 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     map.setView([39.79, -86.15], 11);
     const group = L.geoJSON(window.INDY_AREAS, { style: { color: ink, weight: 1.5, opacity: 0.7, fillColor: ink, fillOpacity: 0.06 } }).addTo(map);
     group.eachLayer((l) => { layers[l.feature.properties.i] = l; l.bindTooltip(l.feature.properties.name, { className: 'map__name', direction: 'top', sticky: true }); l.on('click', () => show(l.feature.properties.i, true)); });
-    if (window.INDY_RING) { const ll = window.INDY_RING.map(([lon, lat]) => [lat, lon]); map.fitBounds(L.latLngBounds(ll), { padding: [8, 8] }); L.polyline(ll, { color: gold, weight: 5, opacity: 0.9, interactive: false }).addTo(map); L.marker(ll[3], { interactive: false, icon: L.divIcon({ className: 'map__ringtag', html: 'I 465', iconSize: null }) }).addTo(map); group.bringToFront(); }
+    if (window.INDY_RING) { const ll = window.INDY_RING.map(([lon, lat]) => [lat, lon]); map.fitBounds(L.latLngBounds(ll), { padding: [8, 8] }); const ring = L.polyline(ll, { color: gold, weight: 3, opacity: 0.45, interactive: false }).addTo(map); map.on('zoomend', () => ring.setStyle({ opacity: map.getZoom() > 12.5 ? 0 : 0.45 })); group.bringToFront(); }
     else map.fitBounds(group.getBounds(), { padding: [12, 12] });
-    layers.on = (i) => layers.forEach((l, k) => { l.setStyle(k === i ? { color: gold, weight: 3, opacity: 1, fillColor: gold, fillOpacity: 0.35 } : { color: ink, weight: 1.5, opacity: 0.7, fillColor: ink, fillOpacity: 0.06 }); if (k === i) l.bringToFront(); });
+    layers.on = (i) => layers.forEach((l, k) => { l.setStyle(k === i ? { color: gold, weight: 4, opacity: 1, fillColor: gold, fillOpacity: 0.15 } : { color: ink, weight: 1.5, opacity: 0.7, fillColor: ink, fillOpacity: 0.06 }); if (k === i) { l.bringToFront(); if (still) map.fitBounds(l.getBounds(), { padding: [28, 28], maxZoom: 15 }); else map.flyToBounds(l.getBounds(), { padding: [28, 28], duration: 1.1, maxZoom: 15 }); } });
   }
   let i = 0, timer = null, paused = false;
   const desc = box.querySelector('.hoods__desc');

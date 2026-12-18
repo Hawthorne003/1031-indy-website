@@ -11,7 +11,7 @@
   --color-paper: #eeede8; --color-paper-2: #dad7cd; --color-paper-3: #c9c6ba; --color-card: #f8f7f4;
   --color-ink: #344e41; --color-ink-2: #3a5a40; --color-muted: #55654f;
   --color-rule: color-mix(in oklch, #344e41 14%, transparent); --color-night: #344e41; --color-night-2: #3a5a40; --color-night-ink: #eeede8; --color-night-muted: #c4ccb3; --color-sage: #a3b18a; --color-fern: #588157;
-  --color-accent: #d4a73c; --color-accent-ink: #263a30; --color-focus: #b8860b;
+  --color-accent: #d4a73c; --color-accent-ink: #263a30; --color-focus: #b8860b; --color-accent-text: #876410; --color-accent-large: #9a7212;
   --font-display: "Archivo", ui-sans-serif, sans-serif; --font-body: "Public Sans", ui-sans-serif, sans-serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace;
   --radius-card: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.025em; --radius-input: 2px;

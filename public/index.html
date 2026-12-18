@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..700;1,100..125,400..700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="site.css?v=p10">
+<link rel="stylesheet" href="site.css?v=p11">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -52,8 +52,7 @@
 
 <section class="intro container" aria-label="Your exchange clock">
   <div class="intro__text">
-    <p class="intro__who"><span class="intro__name">Ken Fletcher</span><span class="intro__role">Real estate agent, Roots Realty Co. / @properties Indiana. Based in Indianapolis.</span></p>
-    <p class="intro__lead">I find and close Indianapolis rentals for investors in a 1031, with your short list ready the day your sale closes.</p>
+    <p class="intro__lead">I’m <span class="intro__name">Ken Fletcher</span>. I find and close Indianapolis rentals for investors in a 1031, with your short list ready the day your sale closes.</p>
     <ul class="intro__points">
       <li><span>Before</span>Buildings walked and numbers run while your sale is pending</li>
       <li><span>Day 45</span>A written list with backups, never a scramble</li>
@@ -93,6 +92,15 @@
       <h2 id="basics-title">How a 1031 exchange works</h2>
       <p>Sell an investment property, buy another, and push the capital gains tax down the road. Six rules run the whole thing.</p>
     </div>
+    <div class="span180">
+      <p class="span180__title">The two deadlines, to scale</p>
+      <div class="span180__bar" aria-hidden="true"><span class="span180__fill"></span><span class="span180__mark" style="--at: 0%"></span><span class="span180__mark span180__mark--key" style="--at: 25%"></span><span class="span180__mark" style="--at: 100%"></span></div>
+      <ol class="span180__stops">
+        <li style="--at: 0%"><span class="span180__num">0</span><span>Your sale closes and the clock starts</span></li>
+        <li style="--at: 25%" class="is-key"><span class="span180__num">45</span><span>Replacement named in writing</span></li>
+        <li style="--at: 100%"><span class="span180__num">180</span><span>Replacement purchase closed</span></li>
+      </ol>
+    </div>
     <ol class="rules">
       <li><h3>It defers the tax</h3><p>An exchange postpones capital gains tax. It doesn’t erase it.</p></li>
       <li><h3>Investment for investment</h3><p>Rentals and business real estate qualify. Your own home doesn’t. Like kind is broad: a single rental can become a fourplex.</p></li>
@@ -105,7 +113,8 @@
   </div>
 </section>
 
-<section class="why container" aria-labelledby="why-title">
+<section class="why" aria-labelledby="why-title">
+ <div class="container">
   <div class="section-head">
     <h2 id="why-title">Where investors come to me from</h2>
     <p>Most exchanges start with one of these. Each changes what we look for.</p>
@@ -116,6 +125,7 @@
     <div><h3>Trading up or consolidating</h3><p>One house into a fourplex, or several scattered houses into one building with one roof.</p></div>
     <div><h3>Already under contract</h3><p>The 45 days are coming fast. Call me now so the search starts before your sale closes.</p></div>
   </div>
+ </div>
 </section>
 
 <section class="indy" id="why-indy" aria-labelledby="indy-title">
@@ -138,10 +148,10 @@
     </figure>
     </div>
     <ul class="indy__list">
-      <li><h3>Your equity goes further</h3><p>The typical Los Angeles listing asks about three times the typical Indianapolis one. That gap is room for more units. I run real numbers on every property, not the listing’s.</p></li>
-      <li><h3>Property tax with a ceiling</h3><p>Indiana caps property tax bills at 2% of assessed value for residential rentals and 3% for commercial property. <a href="https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Circuit-Breaker-Caps.pdf">State fact sheet</a></p></li>
-      <li><h3>Older buildings, real tradeoffs</h3><p>Much of what I buy has character and age. That means repairs, and I price them in before you commit.</p></li>
-      <li><h3>Someone on the ground</h3><p>I walk the building and the block, film it for you, and stay with it through inspections, title, and closing.</p></li>
+      <li><p class="indy__kick">About 3×</p><h3>Your equity goes further</h3><p>The typical Los Angeles listing asks about three times the typical Indianapolis one. That gap is room for more units.</p></li>
+      <li><p class="indy__kick">2% cap</p><h3>Property tax with a ceiling</h3><p>Indiana caps rental property tax bills at 2% of assessed value, 3% for commercial. <a href="https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Circuit-Breaker-Caps.pdf">State fact sheet</a></p></li>
+      <li><p class="indy__kick">Priced in</p><h3>Older buildings, real tradeoffs</h3><p>Much of what I buy has age and character. I price the repairs before you commit.</p></li>
+      <li><p class="indy__kick">On site</p><h3>Someone on the ground</h3><p>I walk the building and the block, film it for you, and stay with it through closing.</p></li>
     </ul>
   </div>
   <div class="indy__photos">
@@ -166,7 +176,7 @@
         <li><button type="button" data-i="8" data-desc="A small town tucked between the White River and the Central Canal near Butler University, with bigger lots if you want a little more land. Parts sit in the flood plain, so we check flood zones early." aria-pressed="false">Rocky Ripple</button></li>
         <li><button type="button" data-i="9" data-desc="Its own town on the west side, home of the Indianapolis Motor Speedway, with a rebuilt Main Street of restaurants and shops. A west side option that out of state investors already know by name." aria-pressed="false">Speedway</button></li>
       </ul>
-      <p class="hoods__hint">Tap a name to stop on it. The gold loop is I 465.</p>
+      <p class="hoods__hint">Tap a name to jump there on the map. The faint gold loop is I 465.</p>
     </div>
     <figure class="map">
       <div class="map__canvas" id="hood-map" role="img" aria-label="Street map of Indianapolis outlining Downtown, Old Northside, Fountain Square, Bates Hendricks, Near Eastside, Mapleton Fall Creek, Meridian Kessler, Broad Ripple, Rocky Ripple, and Speedway"></div>
@@ -313,7 +323,7 @@
 </footer>
 
 <script src="vendor/leaflet/leaflet.js" defer></script>
-<script src="areas.js?v=p10" defer></script>
-<script src="site.js?v=p10" defer></script>
+<script src="areas.js?v=p11" defer></script>
+<script src="site.js?v=p11" defer></script>
 </body>
 </html>
