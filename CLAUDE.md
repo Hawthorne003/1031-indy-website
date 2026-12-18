@@ -4,7 +4,8 @@ Ken Fletcher's site for investors doing 1031 exchanges into Indianapolis. Plain 
 
 ## Design
 - Use the Hallmark skill in `.claude/skills/hallmark` for any new page. Its Floor rules bind; run `node .claude/skills/hallmark/scripts/sloplint.mjs public/index.html public/site.css --genre editorial` before handing back.
-- Tokens live in `public/tokens.css`: limestone paper, deep navy ink, caution flag yellow accent. Archivo at 125 width for headlines, Public Sans for body, JetBrains Mono for dates and numbers only.
+- After design changes, also run the unslop skill in `.claude/skills/unslop` (CC BY 4.0, by Damir Sokolovsky) as a review: headings stay at 600 or lighter, yellow accent stays on the clock, one primary button style.
+- Tokens live in `public/tokens.css`: limestone paper, deep navy ink, caution flag yellow accent. Archivo at 112 width, weight 600 for headlines, Public Sans for body, JetBrains Mono for dates and numbers only.
 - The deadline track (day 0, 45, 180) is the visual idea. No stock photos: photo slots stay empty until Ken supplies his own.
 
 ## Copy rules

@@ -16,24 +16,22 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   });
 });
 
-// 1031 dates: day 45 and day 180 in calendar days from the sale closing date.
+// Exchange clock card: day 45 and day 180 in calendar days from the sale closing date. Starts on today.
 (() => {
-  const form = document.querySelector('form.dates');
-  if (!form) return;
-  const input = form.querySelector('input'), help = form.querySelector('[aria-live]');
-  const out = document.querySelector('.dates__out');
-  const fmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const v = input.value;
-    if (!v) { input.setAttribute('aria-invalid', ''); input.setAttribute('aria-describedby', help.id); help.textContent = 'Pick the day your sale closes.'; out.hidden = true; return; }
-    input.removeAttribute('aria-invalid'); help.textContent = '';
-    const [y, m, d] = v.split('-').map(Number);
-    const add = (n) => fmt.format(new Date(y, m - 1, d + n));
-    out.querySelector('[data-out="45"]').textContent = add(45);
-    out.querySelector('[data-out="180"]').textContent = add(180);
-    out.hidden = false;
-  });
+  const input = document.getElementById('close-date');
+  if (!input) return;
+  const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const out = (n) => document.querySelector(`[data-out="${n}"]`);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const paint = () => {
+    if (!input.value) return;
+    const [y, m, d] = input.value.split('-').map(Number);
+    [0, 45, 180].forEach((n) => { out(n).textContent = fmt.format(new Date(y, m - 1, d + n)); });
+  };
+  if (!input.value) input.value = iso(new Date());
+  input.addEventListener('input', paint);
+  input.closest('form').addEventListener('submit', (e) => e.preventDefault());
+  paint();
 })();
 
 // How it works: scrolling through the section runs the track from before day 0 to day 180.

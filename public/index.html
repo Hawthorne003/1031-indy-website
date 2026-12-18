@@ -7,7 +7,7 @@
 <meta name="description" content="Ken Fletcher helps investors exchange into Indianapolis rental property, with a short list ready on day 0. Roots Realty Co. / @properties Indiana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -17,142 +17,76 @@
 <header class="nav container">
   <a class="wordmark" href="./">Ken Fletcher <span>1031 Indy</span></a>
   <nav aria-label="Main">
-    <a href="#about">About</a>
     <a href="#how">How it works</a>
-    <a href="#tools">1031 clock</a>
-    <a href="#stories">Deals</a>
+    <a href="#short-list">Short list</a>
+    <a href="#about">About</a>
     <a href="#letter">RE: Indy</a>
   </nav>
-  <a class="btn nav__cta" href="https://calendly.com/ken-atpropertiesind">Let’s talk</a>
+  <a class="btn btn--small" href="https://calendly.com/ken-atpropertiesind">Book a call</a>
 </header>
 
 <main id="main">
 
 <section class="hero container" aria-labelledby="hero-title">
-  <figure class="photo photo--hero" data-slot="ken-hero" data-alt="Ken Fletcher outside a brick building in Indianapolis">
-    <figcaption class="slot-note">Photo of Ken goes here. Warm, relaxed, outside a real Indianapolis building.</figcaption>
-  </figure>
   <div class="hero__text">
-    <p class="hero__who">Ken Fletcher, Indianapolis 1031 agent</p>
-    <h1 id="hero-title">Your 1031 into Indy. On time.</h1>
-    <p class="hero__lead">Your Indianapolis short list, ready the day your sale closes.</p>
-    <a class="btn" href="#how">See how it works</a>
-  </div>
-</section>
-
-<section class="tools container" id="tools" aria-label="Start here">
-  <article class="card card--clock">
-    <div class="card__top">
-      <h2>Check your 1031 dates</h2>
-      <p class="card__meta">About 30 seconds</p>
+    <h1 id="hero-title">Your 1031 into Indianapolis, on&nbsp;time</h1>
+    <p class="hero__lead">Indianapolis rentals for exchange investors, short listed before your sale closes.</p>
+    <div class="hero__actions">
+      <a class="btn" href="#short-list">Start your short list</a>
+      <a class="textlink" href="#how">How it works</a>
     </div>
-    <p>Enter the day your sale closes. See your day 45 and day 180 dates.</p>
-    <form class="dates" novalidate>
-      <label for="close-date">Sale closing date</label>
-      <div class="dates__row">
-        <input id="close-date" name="close" type="date" required>
-        <button class="btn" type="submit">Show my dates</button>
-      </div>
-      <p class="dates__help" id="close-date-help" aria-live="polite"></p>
-    </form>
-    <dl class="dates__out" hidden>
-      <div><dt>Identify by, day 45</dt><dd class="mono" data-out="45"></dd></div>
-      <div><dt>Close by, day 180</dt><dd class="mono" data-out="180"></dd></div>
-    </dl>
-    <p class="card__fine">Calendar days, weekends and holidays included. Day 180 ends sooner if your tax return is due first. General math, not tax advice; confirm with your intermediary.</p>
-  </article>
+  </div>
 
-  <article class="card card--list">
-    <div class="card__top">
-      <h2>Start your short list</h2>
-      <p class="card__meta">About 2 minutes</p>
+  <aside class="clockcard" aria-labelledby="clock-title">
+    <div class="clockcard__head">
+      <h2 id="clock-title">Your exchange clock</h2>
+      <form class="clockcard__form" novalidate>
+        <label for="close-date">Sale closes</label>
+        <input id="close-date" name="close" type="date">
+      </form>
     </div>
-    <p>Tell me what you’re selling and what you want next. I’ll reply myself.</p>
-    <form class="lead" name="short-list" method="POST" data-endpoint="" novalidate>
-      <p class="visually-hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
-      <div class="lead__grid">
-        <label>First name<input name="name" autocomplete="given-name" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Where you’re selling<input name="selling" placeholder="City and property type"></label>
-        <label>Sale closing<select name="timing"><option value="">Pick one</option><option>Not listed yet</option><option>Under contract</option><option>Already closed</option></select></label>
-        <label class="lead__wide">Looking for<select name="target"><option value="">Pick one</option><option>Duplex</option><option>Small multifamily</option><option>Small commercial</option><option>Not sure yet</option></select></label>
-      </div>
-      <div class="lead__actions">
-        <button class="btn" type="submit">Send to Ken</button>
-        <a class="textlink" href="https://calendly.com/ken-atpropertiesind">Or book a call with me</a>
-      </div>
-      <p class="lead__help" id="lead-help" aria-live="polite"></p>
-    </form>
-  </article>
-</section>
-
-<section class="stories container" id="stories" aria-labelledby="stories-title">
-  <h2 id="stories-title">Different markets. Same clock.</h2>
-  <div class="stories__grid">
-    <article class="story">
-      <figure class="photo photo--story" data-slot="story-1" data-alt="The replacement property from this exchange"><figcaption class="slot-note">Photo of the property</figcaption></figure>
-      <h3><span class="fill">Deal title, shared with permission</span></h3>
-      <p><span class="fill">Where they sold, what they bought, how the dates went</span></p>
-    </article>
-    <article class="story">
-      <figure class="photo photo--story" data-slot="story-2" data-alt="The replacement property from this exchange"><figcaption class="slot-note">Photo of the property</figcaption></figure>
-      <h3><span class="fill">Deal title, shared with permission</span></h3>
-      <p><span class="fill">Where they sold, what they bought, how the dates went</span></p>
-    </article>
-    <article class="story">
-      <figure class="photo photo--story" data-slot="story-3" data-alt="The replacement property from this exchange"><figcaption class="slot-note">Photo of the property</figcaption></figure>
-      <h3><span class="fill">Deal title, shared with permission</span></h3>
-      <p><span class="fill">Where they sold, what they bought, how the dates went</span></p>
-    </article>
-  </div>
-</section>
-
-<section class="about container" id="about" aria-labelledby="about-title">
-  <div class="about__text">
-    <h2 id="about-title">I’m Ken Fletcher.</h2>
-    <p><span class="fill">Two or three sentences in your words: how you got into investing, why Indianapolis, how you work.</span></p>
-    <p>I’m the agent on your purchase. I work alongside your intermediary and tax advisor, and I’m on the ground when you can’t be.</p>
-    <p class="about__stat"><span class="fill">One real fact set large, like years in Indy</span></p>
-  </div>
-  <figure class="photo photo--about" data-slot="ken-about" data-alt="Ken Fletcher walking a duplex"><figcaption class="slot-note">Second photo of Ken, at work on a property</figcaption></figure>
-</section>
-
-<section class="reviews container" aria-labelledby="reviews-title">
-  <h2 id="reviews-title">What working together feels like.</h2>
-  <blockquote class="review">
-    <p><span class="fill">A real client review, copied word for word, with permission</span></p>
-    <footer><span class="fill">Reviewer name</span> <span class="fill">Google rating and review count</span></footer>
-  </blockquote>
+    <ol class="clockcard__dates">
+      <li><span class="clockcard__day">Day 0</span><span class="clockcard__what">Sale closes</span><span class="clockcard__date" data-out="0">Pick a date</span></li>
+      <li class="is-key"><span class="clockcard__day">Day 45</span><span class="clockcard__what">Identify in writing</span><span class="clockcard__date" data-out="45">&nbsp;</span></li>
+      <li><span class="clockcard__day">Day 180</span><span class="clockcard__what">Close on the replacement</span><span class="clockcard__date" data-out="180">&nbsp;</span></li>
+    </ol>
+    <div class="clockcard__track" aria-hidden="true"><span></span></div>
+    <p class="clockcard__fine">Calendar days, weekends included. Day 180 ends sooner if your tax return is due first. Not tax advice.</p>
+    <div class="clockcard__agent">
+      <figure class="avatar" data-slot="ken-avatar" data-alt="Ken Fletcher"><span>KF</span></figure>
+      <p><strong>Ken Fletcher</strong> Roots Realty Co. / @properties Indiana</p>
+    </div>
+  </aside>
 </section>
 
 <section class="how" id="how" aria-labelledby="how-title">
   <div class="how__stick">
     <div class="container how__inner">
       <div class="how__head">
-        <h2 id="how-title">Day 45 comes fast.</h2>
-        <p>It’s a quarter of the way to day 180. So my search starts before your sale closes.</p>
+        <h2 id="how-title">Day 45 comes fast</h2>
+        <p>It’s a quarter of the way to day 180, so my search starts before your sale closes.</p>
       </div>
-      <div class="how__counter mono" aria-hidden="true"><span class="how__day">Day 180</span></div>
+      <div class="how__counter" aria-hidden="true"><span class="how__day">Day 180</span></div>
       <div class="track" aria-hidden="true">
         <div class="track__pre"></div>
         <div class="track__bar"><div class="track__fill"></div></div>
-        <span class="track__mark track__mark--0 mono">0</span>
-        <span class="track__mark track__mark--45 mono">45</span>
-        <span class="track__mark track__mark--180 mono">180</span>
+        <span class="track__mark track__mark--0">0</span>
+        <span class="track__mark track__mark--45">45</span>
+        <span class="track__mark track__mark--180">180</span>
       </div>
       <ol class="stages">
         <li class="stage">
-          <p class="stage__when mono"><span class="stage__n">01</span> Before day 0</p>
+          <p class="stage__when">Before day 0</p>
           <h3>Start before you sell</h3>
           <p>While your sale is pending, I walk buildings and run real numbers.</p>
         </li>
         <li class="stage">
-          <p class="stage__when mono"><span class="stage__n">02</span> Day 0 to 45</p>
+          <p class="stage__when">Day 0 to 45</p>
           <h3>Pick and identify</h3>
           <p>Video walkthroughs of the short list, then your identification in writing, on time.</p>
         </li>
         <li class="stage">
-          <p class="stage__when mono"><span class="stage__n">03</span> Day 45 to 180</p>
+          <p class="stage__when">Day 45 to 180</p>
           <h3>Inspect and close</h3>
           <p>Inspections, title, closing, and an introduction to a local property manager.</p>
         </li>
@@ -161,12 +95,57 @@
   </div>
 </section>
 
-<section class="cta container" aria-labelledby="cta-title">
-  <h2 id="cta-title">What would you like to figure out first?</h2>
-  <div class="cta__actions">
-    <a class="btn" href="#tools">Check my 1031 dates</a>
-    <a class="btn btn--quiet" href="#tools">Start my short list</a>
-    <a class="textlink" href="https://calendly.com/ken-atpropertiesind">Or book a call</a>
+<section class="list container" id="short-list" aria-labelledby="list-title">
+  <div class="list__text">
+    <h2 id="list-title">Start your short list</h2>
+    <p>Tell me what you’re selling and what you want next. I reply myself.</p>
+    <ul class="list__points">
+      <li>Duplexes, small multifamily, small commercial</li>
+      <li>Fountain Square, Bates Hendricks, Mapleton Fall Creek, Near Eastside</li>
+      <li>Video walkthroughs and real numbers on every property</li>
+    </ul>
+    <a class="textlink" href="https://calendly.com/ken-atpropertiesind">Rather talk? Book a call</a>
+  </div>
+  <form class="lead" name="short-list" method="POST" data-endpoint="" novalidate>
+    <div class="lead__grid">
+      <label>First name<input name="name" autocomplete="given-name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Where you’re selling<input name="selling" placeholder="City and property type"></label>
+      <label>Your sale<select name="timing"><option value="">Pick one</option><option>Not listed yet</option><option>Under contract</option><option>Already closed</option></select></label>
+      <label class="lead__wide">Looking for<select name="target"><option value="">Pick one</option><option>Duplex</option><option>Small multifamily</option><option>Small commercial</option><option>Not sure yet</option></select></label>
+    </div>
+    <button class="btn" type="submit">Send to Ken</button>
+    <p class="lead__help" id="lead-help" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="about container" id="about" aria-labelledby="about-title">
+  <figure class="photo photo--about" data-slot="ken-about" data-alt="Ken Fletcher on a property in Indianapolis">
+    <figcaption class="slot-note">Photo of Ken on a property</figcaption>
+  </figure>
+  <div class="about__text">
+    <h2 id="about-title">I’m Ken Fletcher</h2>
+    <p><span class="fill">Two or three sentences in your words: how you got into investing, why Indianapolis, how you work</span></p>
+    <p>I’m the agent on your purchase. I work alongside your intermediary and tax advisor, and I’m on the ground when you can’t be.</p>
+    <dl class="about__facts">
+      <div><dt>Deals</dt><dd><span class="fill">Real count</span></dd></div>
+      <div><dt>In Indianapolis</dt><dd><span class="fill">Years</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="proof container" aria-labelledby="proof-title">
+  <h2 id="proof-title" class="proof__title">Different markets, same clock</h2>
+  <div class="proof__grid">
+    <blockquote class="review">
+      <p><span class="fill">A real client review, word for word, with permission</span></p>
+      <footer><span class="fill">Reviewer name</span></footer>
+    </blockquote>
+    <ul class="deals">
+      <li><span class="deals__n">01</span><span class="fill">Deal story, shared with permission</span></li>
+      <li><span class="deals__n">02</span><span class="fill">Deal story, shared with permission</span></li>
+      <li><span class="deals__n">03</span><span class="fill">Deal story, shared with permission</span></li>
+    </ul>
   </div>
 </section>
 
@@ -174,28 +153,25 @@
 
 <footer class="foot" id="letter">
   <div class="container foot__top">
-    <div class="foot__bio">
-      <p class="foot__name">Ken Fletcher</p>
-      <p>I help investors exchange into Indianapolis duplexes, small multifamily, and small commercial property.</p>
+    <div>
+      <h2 class="foot__title">RE: Indy</h2>
+      <p class="foot__sub">Once a month: Indianapolis market data and multifamily opportunities, with my take.</p>
     </div>
     <form class="signup" data-endpoint="" novalidate>
-      <p class="signup__title">RE: Indy.</p>
-      <p class="signup__sub">Monthly Indianapolis market data and multifamily opportunities, with my take.</p>
       <label class="visually-hidden" for="letter-email">Email address</label>
       <div class="signup__row">
         <input id="letter-email" name="email" type="email" autocomplete="email" required placeholder="Email address">
-        <button class="btn" type="submit">Subscribe</button>
+        <button class="btn btn--light" type="submit">Subscribe</button>
       </div>
       <p class="signup__help" id="letter-email-help" aria-live="polite"></p>
     </form>
   </div>
   <div class="container foot__cols">
-    <div><p class="foot__head">Start here</p><a href="#tools">Check your 1031 dates</a><a href="#tools">Start your short list</a></div>
-    <div><p class="foot__head">Learn</p><a href="#how">How it works</a><a href="#stories">Deals</a><a href="#letter">RE: Indy</a></div>
+    <div><p class="foot__head">Ken Fletcher</p><span>Roots Realty Co. / @properties Indiana</span><span>Indiana license <span class="fill">number</span></span><span class="fill">Office address</span></div>
+    <div><p class="foot__head">Start here</p><a href="#short-list">Start your short list</a><a href="https://calendly.com/ken-atpropertiesind">Book a call</a><a href="#how">How it works</a></div>
     <div><p class="foot__head">Connect</p><a href="mailto:ken@atpropertiesind.com">ken@atpropertiesind.com</a><span class="fill">Phone</span></div>
-    <div><p class="foot__head">Legal</p><span>Roots Realty Co. / @properties Indiana</span><span>Indiana license <span class="fill">number</span></span><span class="fill">Office address</span><span>Equal Housing Opportunity</span></div>
   </div>
-  <p class="container foot__fine">I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Nothing here is tax or legal advice. Talk with your own tax advisor and intermediary about your exchange.</p>
+  <p class="container foot__fine">I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Nothing here is tax or legal advice. Talk with your own tax advisor and intermediary about your exchange. Equal Housing Opportunity.</p>
 </footer>
 
 <script src="site.js" defer></script>
