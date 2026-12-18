@@ -5,8 +5,8 @@
 /* waive 46a fill count: owner material is pending; every blank is named in the handoff
  * waive 23 counter and track in accent: the running clock is the signature
  * unslop pass applied (heydamir/unslop, CC BY 4.0): weights to 400 to 600, accent only on the clock, one primary button style, no empty hero frame, no trailing periods on heads */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=c30a5e1");
+@import url("./base.css?v=c30a5e1");
 
 body { font-size: 1.0625rem; }
 .skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }

@@ -18,3 +18,4 @@ Ken Fletcher's site for investors doing 1031 exchanges into Indianapolis. Plain 
 ## Open items
 - Newsletter form has `data-endpoint=""`; swap in the beehiiv embed when connected. Short list form needs a form service endpoint; "Let’s talk" and "book a call" go to https://calendly.com/ken-atpropertiesind.
 - Blanks: Ken's photos (hero, walkthrough, neighborhood), neighborhood notes, proof points, license number.
+- Cache: GitHub Pages caches files for about 10 minutes. After changing CSS or JS, bump the `?v=` on the links in `public/index.html` and the imports in `public/site.css`, or visitors get new HTML with old styles.
