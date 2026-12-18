@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=p5">
+<link rel="stylesheet" href="site.css?v=p6">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -19,7 +19,7 @@
   <nav aria-label="Main">
     <a href="#basics">How a 1031 works</a>
     <a href="#why-indy">Why Indianapolis</a>
-    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
     <a href="#letter">RE: Indy</a>
   </nav>
   <a class="btn btn--small" href="https://calendly.com/ken-atpropertiesind">Book a call</a>
@@ -51,7 +51,12 @@
 <section class="intro container" aria-label="Your exchange clock">
   <div class="intro__text">
     <p class="intro__lead">I’m Ken Fletcher. I find and close Indianapolis rentals for investors in a 1031, with your short list ready the day your sale closes.</p>
-    <p class="intro__sub">Set your sale closing date and see the two deadlines that run your exchange.</p>
+    <ul class="intro__points">
+      <li><span>Before</span>Buildings walked and numbers run while your sale is pending</li>
+      <li><span>Day 45</span>A written list with backups, never a scramble</li>
+      <li><span>Day 180</span>Inspections, title, closing, and a local manager lined up</li>
+    </ul>
+    <p class="intro__sub">Set your sale closing date on the clock to see your two deadlines.</p>
   </div>
 
   <aside class="clockcard" aria-labelledby="clock-title">
@@ -70,8 +75,7 @@
     <div class="clockcard__track" aria-hidden="true"><span></span></div>
     <p class="clockcard__fine">Calendar days, weekends included. Day 180 ends sooner if your tax return is due first. Not tax advice.</p>
     <div class="clockcard__agent">
-      <img class="avatar" src="img/ken-face-160.jpg" width="48" height="48" alt="">
-      <p><strong>Ken Fletcher</strong> Roots Realty Co. / @properties Indiana</p>
+      <p>Want me to start your short list before day 0?</p>
       <a class="btn btn--small btn--accent clockcard__cta" href="https://calendly.com/ken-atpropertiesind">Book a call</a>
     </div>
   </aside>
@@ -97,12 +101,14 @@
 
 <section class="why container" aria-labelledby="why-title">
   <div class="section-head">
-    <h2 id="why-title">Why investors exchange</h2>
+    <h2 id="why-title">Where investors come to me from</h2>
+    <p>Most exchanges start with one of these. Each changes what we look for.</p>
   </div>
   <div class="why__grid">
-    <div><h3>Keep your whole equity working</h3><p>Money that would have gone to tax stays in real estate, so the next property starts bigger.</p></div>
-    <div><h3>Trade up or consolidate</h3><p>Turn a single rental into a fourplex, or several scattered houses into one building you can manage.</p></div>
-    <div><h3>Move to a market that fits</h3><p>Sell where prices are high and buy where the income makes more sense for you.</p></div>
+    <div><h3>Selling in a high priced market</h3><p>Your equity buys more doors here. We size the purchase so all of it stays invested.</p></div>
+    <div><h3>Tired of managing it yourself</h3><p>We pick buildings a local manager can run, and I make the introduction before you close.</p></div>
+    <div><h3>Trading up or consolidating</h3><p>One house into a fourplex, or several scattered houses into one building with one roof.</p></div>
+    <div><h3>Already under contract</h3><p>The 45 days are coming fast. Call me now so the search starts before your sale closes.</p></div>
   </div>
 </section>
 
@@ -111,9 +117,22 @@
     <div class="section-head indy__head">
       <h2 id="indy-title">Why Indianapolis</h2>
       <p>My honest take, with the tradeoffs.</p>
+    <figure class="chart" aria-labelledby="chart-title">
+      <p class="chart__title" id="chart-title">Median listing price, October 2026</p>
+      <ul class="chart__bars">
+        <li class="is-indy" style="--v:.305"><span class="chart__name">Indianapolis</span><span class="chart__bar" aria-hidden="true"></span><span class="chart__val">$305,000</span></li>
+        <li style="--v:.38"><span class="chart__name">Chicago</span><span class="chart__bar" aria-hidden="true"></span><span class="chart__val">$380,000</span></li>
+        <li class="is-us" style="--v:.415"><span class="chart__name">United States</span><span class="chart__bar" aria-hidden="true"></span><span class="chart__val">$415,000</span></li>
+        <li style="--v:.5649"><span class="chart__name">Denver</span><span class="chart__bar" aria-hidden="true"></span><span class="chart__val">$564,900</span></li>
+        <li style="--v:.749"><span class="chart__name">Seattle</span><span class="chart__bar" aria-hidden="true"></span><span class="chart__val">$749,000</span></li>
+        <li style="--v:.958"><span class="chart__name">San Francisco</span><span class="chart__bar" aria-hidden="true"></span><span class="chart__val">$958,000</span></li>
+        <li style="--v:1"><span class="chart__name">Los Angeles</span><span class="chart__bar" aria-hidden="true"></span><span class="chart__val">$1,000,000</span></li>
+      </ul>
+      <figcaption>Metro areas. Listing prices, not sale prices. Source: Realtor.com via <a href="https://fred.stlouisfed.org/series/MEDLISPRI26900">FRED, St. Louis Fed</a>.</figcaption>
+    </figure>
     </div>
     <ul class="indy__list">
-      <li><h3>Your equity goes further</h3><p>Coming from a higher priced market, your equity can often buy more units here. I show you the real numbers on every property, not the listing’s.</p></li>
+      <li><h3>Your equity goes further</h3><p>The typical Los Angeles listing asks about three times the typical Indianapolis one. That gap is room for more units. I run real numbers on every property, not the listing’s.</p></li>
       <li><h3>Property tax with a ceiling</h3><p>Indiana caps property tax bills at 2% of assessed value for residential rentals and 3% for commercial property. <a href="https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Circuit-Breaker-Caps.pdf">State fact sheet</a></p></li>
       <li><h3>Older buildings, real tradeoffs</h3><p>Much of what I buy has character and age. That means repairs, and I price them in before you commit.</p></li>
       <li><h3>Someone on the ground</h3><p>I walk the building and the block, film it for you, and stay with it through inspections, title, and closing.</p></li>
@@ -138,20 +157,29 @@
   </ol>
 </section>
 
-<section class="letterband" aria-labelledby="band-title">
-  <div class="container letterband__inner">
-    <div>
-      <h2 id="band-title">Get RE: Indy before your clock starts</h2>
-      <p>Once a month: Indianapolis market data and multifamily opportunities, with my take. One email, no fluff.</p>
-    </div>
-    <form class="signup" data-endpoint="" novalidate>
-      <label class="visually-hidden" for="band-email">Email address</label>
-      <div class="signup__row">
-        <input id="band-email" name="email" type="email" autocomplete="email" required placeholder="Your email">
-        <button class="btn btn--accent" type="submit">Subscribe</button>
+<section class="letterband" id="reindy" aria-labelledby="band-title">
+  <div class="container">
+    <div class="letterband__inner">
+      <div>
+        <h2 id="band-title">RE: Indy, every month</h2>
+        <p>Indianapolis market data, the deals I’d underwrite, and my take. Here’s what recent issues covered.</p>
       </div>
-      <p class="signup__help" id="band-email-help" aria-live="polite"></p>
-    </form>
+      <form class="signup" data-endpoint="" novalidate>
+        <label class="visually-hidden" for="band-email">Email address</label>
+        <div class="signup__row">
+          <input id="band-email" name="email" type="email" autocomplete="email" required placeholder="Your email">
+          <button class="btn btn--accent" type="submit">Subscribe</button>
+        </div>
+        <p class="signup__help" id="band-email-help" aria-live="polite"></p>
+      </form>
+    </div>
+    <ul class="issues">
+      <li><a href="https://reindy.beehiiv.com/p/re-indy-012"><span class="issues__no">#012 · Nov 2026</span><span class="issues__what">Rates may have peaked, employers keep choosing Indy, and eight deals fully underwritten.</span></a></li>
+      <li><a href="https://reindy.beehiiv.com/p/re-indy-011"><span class="issues__no">#011 · Oct 2026</span><span class="issues__what">Why November and December are decision time for sellers, and ten multifamily deals.</span></a></li>
+      <li><a href="https://reindy.beehiiv.com/p/re-indy-010"><span class="issues__no">#010 · Oct 2026</span><span class="issues__what">Why this isn’t 2008, where buyers have leverage, and eleven deals.</span></a></li>
+    </ul>
+    <blockquote class="pull"><p>“Write the offer at the number that works for you, not the number you think the seller wants to hear.”</p><footer>From RE: Indy #010</footer></blockquote>
+    <a class="textlink textlink--light" href="https://reindy.beehiiv.com/">Read every issue</a>
   </div>
 </section>
 
@@ -160,10 +188,12 @@
     <h2 id="list-title">Already selling? Let’s talk</h2>
     <p>Book a call, or tell me what you’re selling and what you want next. I reply myself.</p>
     <a class="btn" href="https://calendly.com/ken-atpropertiesind">Book a call with Ken</a>
+    <p class="list__label">Have these handy for the call</p>
     <ul class="list__points">
-      <li>Duplexes, small multifamily, small commercial</li>
-      <li>Fountain Square, Bates Hendricks, Mapleton Fall Creek, Near Eastside</li>
-      <li>Video walkthroughs and real numbers on every property</li>
+      <li>Your sale’s closing date, or when you plan to list</li>
+      <li>Your rough net proceeds and the loan you’re paying off</li>
+      <li>Whether you’ve picked a qualified intermediary yet</li>
+      <li>What you want next: more income, less work, or both</li>
     </ul>
   </div>
   <form class="lead" name="short-list" method="POST" data-endpoint="" novalidate>
@@ -180,6 +210,21 @@
   </form>
 </section>
 
+<section class="faq container" id="faq" aria-labelledby="faq-title">
+  <div class="section-head">
+    <h2 id="faq-title">Questions I get on every first call</h2>
+  </div>
+  <div class="faq__list">
+    <details><summary>My sale is already under contract. Is it too late?</summary><p>Not if a qualified intermediary is in place before your sale closes. Once the proceeds reach you, the exchange is off. Call your intermediary first, then me.</p></details>
+    <details><summary>I’m selling in another state. Can I buy in Indiana?</summary><p>Yes. Real property in one state is like kind to real property in another. What matters is that both are held for investment or business use.</p></details>
+    <details><summary>Can I buy more than one property?</summary><p>Yes. Many investors split one sale into two or three buildings. The identification rules limit how many you can name, so we pick them together.</p></details>
+    <details><summary>What if nothing works by day 45?</summary><p>The deadline doesn’t move. That’s why I start before your sale closes and line up backups, so your written list has more than one good option.</p></details>
+    <details><summary>Do I need a new mortgage?</summary><p>Not always. To defer all the gain you generally buy equal or greater value and reinvest all your equity. A loan you pay off can be replaced with new debt or added cash. Your CPA can run your numbers.</p></details>
+    <details><summary>Who else is on my team?</summary><p>A qualified intermediary holds the money, a CPA or tax attorney advises you, a lender if you finance, and me on the purchase. I can introduce you to people I’ve worked with.</p></details>
+  </div>
+  <p class="basics__fine">General information, not tax or legal advice. I’m not a qualified intermediary, CPA, or attorney.</p>
+</section>
+
 <section class="about container" id="about" aria-labelledby="about-title">
   <figure class="photo photo--about">
     <img src="img/ken-1200.jpg" srcset="img/ken-700.jpg 700w, img/ken-1200.jpg 1200w" sizes="(min-width: 60rem) 40vw, 100vw" width="1200" height="1800" loading="lazy" alt="Ken Fletcher, smiling, seated at a white table in a navy shirt">
@@ -188,10 +233,7 @@
     <h2 id="about-title">I’m Ken Fletcher</h2>
     <p><span class="fill">Two or three sentences in your words: how you got into investing, why Indianapolis, how you work</span></p>
     <p>I’m the agent on your purchase. I work alongside your intermediary and tax advisor, and I’m on the ground when you can’t be.</p>
-    <dl class="about__facts">
-      <div><dt>Deals</dt><dd><span class="fill">Real count</span></dd></div>
-      <div><dt>In Indianapolis</dt><dd><span class="fill">Years</span></dd></div>
-    </dl>
+    <p>I buy and work in duplexes, small multifamily, and small commercial, mostly in older neighborhoods like Fountain Square, Bates Hendricks, Mapleton Fall Creek, and the Near Eastside.</p>
     <blockquote class="review">
       <p><span class="fill">A real client review, word for word, with permission</span></p>
       <footer><span class="fill">Reviewer name</span></footer>
@@ -218,12 +260,12 @@
   </div>
   <div class="container foot__cols">
     <div><p class="foot__head">Ken Fletcher</p><span>Roots Realty Co. / @properties Indiana</span><span>Indiana license <span class="fill">number</span></span><span class="fill">Office address</span></div>
-    <div><p class="foot__head">Start here</p><a href="https://calendly.com/ken-atpropertiesind">Book a call</a><a href="#basics">How a 1031 works</a><a href="#why-indy">Why Indianapolis</a></div>
+    <div><p class="foot__head">Start here</p><a href="https://calendly.com/ken-atpropertiesind">Book a call</a><a href="#basics">How a 1031 works</a><a href="#why-indy">Why Indianapolis</a><a href="https://reindy.beehiiv.com/">Read RE: Indy</a></div>
     <div><p class="foot__head">Connect</p><a href="mailto:ken@atpropertiesind.com">ken@atpropertiesind.com</a><span class="fill">Phone</span></div>
   </div>
   <p class="container foot__fine">I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Nothing here is tax or legal advice. Talk with your own tax advisor and intermediary about your exchange. Equal Housing Opportunity.</p>
 </footer>
 
-<script src="site.js?v=p5" defer></script>
+<script src="site.js?v=p6" defer></script>
 </body>
 </html>
