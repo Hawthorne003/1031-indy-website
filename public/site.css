@@ -76,7 +76,7 @@ input[aria-invalid] { border-color: var(--color-error); }
 .dates__out dd { margin: 0; font-size: var(--text-xl); font-weight: 700; color: var(--color-accent); }
 .lead__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
 .lead__wide { grid-column: 1 / -1; }
-.lead .btn { justify-self: start; margin-top: var(--space-xs); }
+.lead__actions { display: flex; gap: var(--space-lg); align-items: center; flex-wrap: wrap; margin-top: var(--space-xs); }
 .dates__help, .lead__help, .signup__help { min-height: 1lh; font-size: var(--text-sm); color: var(--color-muted); }
 @media (max-width: 60rem) { .tools { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 30rem) { .lead__grid { grid-template-columns: minmax(0, 1fr); } .card { padding: var(--space-lg); } }

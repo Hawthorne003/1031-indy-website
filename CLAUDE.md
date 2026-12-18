@@ -1,6 +1,6 @@
 # 1031 Indy website
 
-Ken Fletcher's site for investors doing 1031 exchanges into Indianapolis. Plain HTML and CSS in `public/`, hosted on Netlify (`netlify.toml` publishes `public/`).
+Ken Fletcher's site for investors doing 1031 exchanges into Indianapolis. Plain HTML and CSS in `public/`, hosted on GitHub Pages (`.github/workflows/pages.yml` publishes `public/` on every push to main).
 
 ## Design
 - Use the Hallmark skill in `.claude/skills/hallmark` for any new page. Its Floor rules bind; run `node .claude/skills/hallmark/scripts/sloplint.mjs public/index.html public/site.css --genre editorial` before handing back.
@@ -15,5 +15,5 @@ Ken Fletcher's site for investors doing 1031 exchanges into Indianapolis. Plain 
 - Fair housing: describe neighborhoods by buildings and streets, never by who lives there.
 
 ## Open items
-- Signup forms have `data-endpoint=""`; swap in the beehiiv embed when connected.
+- Newsletter form has `data-endpoint=""`; swap in the beehiiv embed when connected. Short list form needs a form service endpoint; "Let’s talk" and "book a call" go to https://calendly.com/ken-atpropertiesind.
 - Blanks: Ken's photos (hero, walkthrough, neighborhood), neighborhood notes, proof points, license number.

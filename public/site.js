@@ -1,5 +1,5 @@
 // Newsletter and short list forms. The newsletter's data-endpoint stays empty until beehiiv is connected.
-// The short list form posts to Netlify Forms once the site is on Netlify.
+// The short list form's data-endpoint gets a form service URL once Ken picks one.
 document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   const help = form.querySelector('[aria-live]');
   const fields = [...form.querySelectorAll('input[required]')];
