@@ -6,7 +6,7 @@ Ken Fletcher's site for investors doing 1031 exchanges into Indianapolis. Plain 
 - Use the Hallmark skill in `.claude/skills/hallmark` for any new page. Its Floor rules bind; run `node .claude/skills/hallmark/scripts/sloplint.mjs public/index.html public/site.css --genre editorial` before handing back.
 - After design changes, also run the unslop skill in `.claude/skills/unslop` (CC BY 4.0, by Damir Sokolovsky) as a review: headings stay at 600 or lighter, yellow accent stays on the clock, one primary button style.
 - Tokens live in `public/tokens.css`: limestone paper, deep navy ink, caution flag yellow accent. Archivo at 112 width, weight 600 for headlines, Public Sans for body, JetBrains Mono for dates and numbers only.
-- The deadline track (day 0, 45, 180) is the visual idea. No stock photos: photo slots stay empty until Ken supplies his own.
+- The deadline track (day 0, 45, 180) is the visual idea. No stock photos, only Ken's own.
 
 ## Copy rules
 - First person as Ken. Direct, warm, candid, local. No em dashes and no hyphens in copy.
@@ -17,5 +17,6 @@ Ken Fletcher's site for investors doing 1031 exchanges into Indianapolis. Plain 
 
 ## Open items
 - Newsletter form has `data-endpoint=""`; swap in the beehiiv embed when connected. Short list form needs a form service endpoint; "Let’s talk" and "book a call" go to https://calendly.com/ken-atpropertiesind.
-- Blanks: Ken's photos (hero, walkthrough, neighborhood), neighborhood notes, proof points, license number.
+- Photos in `public/img/` are Ken's (house photos shot by him; metadata stripped; house number and name signs on the brick house blurred). Never label a house with an address or neighborhood unless Ken gives one.
+- Blanks: bio, deal count, years, review, deal stories, license number, phone, office address.
 - Cache: GitHub Pages caches files for about 10 minutes. After changing CSS or JS, bump the `?v=` on the links in `public/index.html` and the imports in `public/site.css`, or visitors get new HTML with old styles.

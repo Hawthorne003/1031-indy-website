@@ -5,8 +5,8 @@
 /* waive 46a fill count: owner material is pending; every blank is named in the handoff
  * waive 23 counter and track in accent: the running clock is the signature
  * unslop pass applied (heydamir/unslop, CC BY 4.0): weights to 400 to 600, accent only on the clock, one primary button style, no empty hero frame, no trailing periods on heads */
-@import url("./tokens.css?v=c30a5e1");
-@import url("./base.css?v=c30a5e1");
+@import url("./tokens.css?v=p4");
+@import url("./base.css?v=p4");
 
 body { font-size: 1.0625rem; }
 .skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -41,12 +41,21 @@ h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
 .nav nav a:hover { color: var(--color-ink); }
 @media (max-width: 60rem) { .nav nav { display: none; } .nav .btn { margin-left: auto; } }
 
-/* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3xl); align-items: center; min-height: min(760px, calc(100svh - 96px)); padding-block: var(--space-2xl) var(--space-3xl); }
-.hero__text { display: grid; gap: var(--space-lg); justify-items: start; }
-.hero__lead { font-size: var(--text-lead); max-width: 36ch; color: var(--color-ink-2); }
-.hero__actions { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; margin-top: var(--space-xs); }
-@media (max-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); min-height: 0; padding-top: var(--space-lg); } }
+/* hero: Ken's photograph, full bleed */
+.hero { position: relative; }
+.hero__photo { margin: 0; height: clamp(460px, 74svh, 780px); position: relative; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in oklch, var(--color-night) 82%, transparent) 0%, color-mix(in oklch, var(--color-night) 35%, transparent) 38%, transparent 62%); }
+.hero__over { position: absolute; inset: auto 0 0 0; padding-bottom: var(--space-3xl); z-index: 1; }
+.hero__over h1 { color: var(--color-night-ink); max-width: 13ch; font-size: clamp(2.75rem, 5.2vw + 0.5rem, 5.5rem); }
+.hero__actions { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
+
+/* intro: Ken's line beside the clock card, which rises into the photo */
+.intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; padding-bottom: var(--space-4xl); }
+.intro__text { display: grid; gap: var(--space-xl); justify-items: start; padding-top: var(--space-2xl); }
+.intro__lead { font-size: clamp(1.25rem, 0.8vw + 1rem, 1.625rem); line-height: 1.45; color: var(--color-ink); max-width: 30ch; }
+.intro .clockcard { margin-top: calc(var(--space-4xl) * -1.6); position: relative; z-index: 2; }
+@media (max-width: 60rem) { .intro { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); padding-bottom: var(--space-3xl); } .intro .clockcard { margin-top: 0; } .hero__over { padding-bottom: var(--space-xl); } }
 
 /* the clock card */
 .clockcard { background: var(--color-night); color: var(--color-night-ink); border-radius: 20px; padding: var(--space-xl); display: grid; gap: var(--space-lg); box-shadow: 0 1px 2px color-mix(in oklch, var(--color-ink) 10%, transparent), 0 24px 48px -24px color-mix(in oklch, var(--color-ink) 45%, transparent); }
@@ -69,8 +78,7 @@ h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
 .clockcard__fine { font-size: var(--text-xs); color: var(--color-night-muted); }
 .clockcard__agent { display: flex; align-items: center; gap: var(--space-md); padding-top: var(--space-md); border-top: 1px solid color-mix(in oklch, var(--color-night-ink) 12%, transparent); font-size: var(--text-sm); color: var(--color-night-muted); }
 .clockcard__agent strong { display: block; color: var(--color-night-ink); font-weight: 600; }
-.avatar { margin: 0; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--color-night-2); }
-.avatar span { font: 500 var(--text-sm) var(--font-body); color: var(--color-night-ink); }
+.avatar { width: 48px; height: 48px; border-radius: 50%; flex: none; object-fit: cover; }
 @media (max-width: 30rem) { .clockcard { padding: var(--space-lg); } .clockcard__dates li { grid-template-columns: minmax(0, 1fr) auto; } .clockcard__what { grid-row: 2; grid-column: 1 / -1; } }
 
 /* how it works: the scroll clock */
@@ -100,6 +108,15 @@ h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
 @media (max-width: 60rem) { .how__head, .stages { grid-template-columns: minmax(0, 1fr); } .how__inner { padding-block: var(--space-3xl); } .js .how.is-live { height: auto; } .js .how.is-live .how__stick { position: static; min-height: 0; } .js .how.is-live .stage { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .js .how.is-live { height: auto; } .js .how.is-live .how__stick { position: static; min-height: 0; } .js .how.is-live .stage { opacity: 1; } .track__fill { transform: none; } }
 
+/* on the ground: two of Ken's photographs, edge to edge */
+.ground { padding-top: var(--space-4xl); }
+.ground__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3xl); align-items: end; padding-bottom: var(--space-2xl); }
+.ground__head p { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 40ch; }
+.ground__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+.ground__photos figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+.ground__photos img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 60rem) { .ground { padding-top: var(--space-3xl); } .ground__head, .ground__photos { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+
 /* short list */
 .list { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); padding-block: var(--space-4xl) 0; align-items: start; }
 .list__text { display: grid; gap: var(--space-lg); justify-items: start; }
@@ -127,14 +144,15 @@ input::placeholder { color: var(--color-muted); }
 
 /* about */
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; padding-block: var(--space-4xl) 0; }
-.photo--about { aspect-ratio: 4 / 5; max-height: 600px; }
+.photo--about { aspect-ratio: 4 / 5; max-height: 640px; overflow: hidden; }
+.photo--about img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .about__text { display: grid; gap: var(--space-lg); }
 .about__text > p { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 40ch; }
 .about__facts { margin: var(--space-sm) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl); }
 .about__facts div { display: grid; gap: var(--space-2xs); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
 .about__facts dt { font-size: var(--text-sm); color: var(--color-muted); }
 .about__facts dd { margin: 0; font-size: var(--text-xl); font-weight: 500; }
-@media (max-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); padding-top: var(--space-3xl); } .photo--about { order: 2; } }
+@media (max-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); padding-top: var(--space-3xl); } }
 
 /* proof */
 .proof { display: grid; gap: var(--space-xl); padding-block: var(--space-4xl); }

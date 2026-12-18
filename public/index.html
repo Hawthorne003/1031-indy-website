@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=c30a5e1">
+<link rel="stylesheet" href="site.css?v=p4">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -27,10 +27,18 @@
 
 <main id="main">
 
-<section class="hero container" aria-labelledby="hero-title">
-  <div class="hero__text">
+<section class="hero" aria-labelledby="hero-title">
+  <figure class="hero__photo">
+    <img src="img/house-brick-2400.jpg" srcset="img/house-brick-1400.jpg 1400w, img/house-brick-2400.jpg 2400w" sizes="100vw" width="2400" height="1600" alt="A red brick Victorian house with a slate tower behind an iron fence, under big trees" fetchpriority="high">
+  </figure>
+  <div class="hero__over container">
     <h1 id="hero-title">Your 1031 into Indianapolis, on&nbsp;time</h1>
-    <p class="hero__lead">Indianapolis rentals for exchange investors, short listed before your sale closes.</p>
+  </div>
+</section>
+
+<section class="intro container" aria-label="Start here">
+  <div class="intro__text">
+    <p class="intro__lead">I’m Ken Fletcher. I find and close Indianapolis rentals for investors in an exchange, with your short list ready the day your sale closes.</p>
     <div class="hero__actions">
       <a class="btn" href="#short-list">Start your short list</a>
       <a class="textlink" href="#how">How it works</a>
@@ -53,7 +61,7 @@
     <div class="clockcard__track" aria-hidden="true"><span></span></div>
     <p class="clockcard__fine">Calendar days, weekends included. Day 180 ends sooner if your tax return is due first. Not tax advice.</p>
     <div class="clockcard__agent">
-      <figure class="avatar" data-slot="ken-avatar" data-alt="Ken Fletcher"><span>KF</span></figure>
+      <img class="avatar" src="img/ken-face-160.jpg" width="48" height="48" alt="">
       <p><strong>Ken Fletcher</strong> Roots Realty Co. / @properties Indiana</p>
     </div>
   </aside>
@@ -95,6 +103,17 @@
   </div>
 </section>
 
+<section class="ground" aria-labelledby="ground-title">
+  <div class="container ground__head">
+    <h2 id="ground-title">I walk the streets you’re buying on</h2>
+    <p>I shot these houses myself, on Indianapolis blocks. When you’re out of state, I’m your eyes on the building, the block, and the condition.</p>
+  </div>
+  <div class="ground__photos">
+    <figure><img src="img/house-italianate-1600.jpg" srcset="img/house-italianate-900.jpg 900w, img/house-italianate-1600.jpg 1600w" sizes="(min-width: 60rem) 50vw, 100vw" width="1600" height="1066" loading="lazy" alt="A two story red brick Italianate house with tall arched windows and orange daylilies in the yard"></figure>
+    <figure><img src="img/house-orange-1600.jpg" srcset="img/house-orange-900.jpg 900w, img/house-orange-1600.jpg 1600w" sizes="(min-width: 60rem) 50vw, 100vw" width="1600" height="1067" loading="lazy" alt="An orange frame Victorian house with yellow trim and a spindle porch on a tree lined street"></figure>
+  </div>
+</section>
+
 <section class="list container" id="short-list" aria-labelledby="list-title">
   <div class="list__text">
     <h2 id="list-title">Start your short list</h2>
@@ -120,8 +139,8 @@
 </section>
 
 <section class="about container" id="about" aria-labelledby="about-title">
-  <figure class="photo photo--about" data-slot="ken-about" data-alt="Ken Fletcher on a property in Indianapolis">
-    <figcaption class="slot-note">Photo of Ken on a property</figcaption>
+  <figure class="photo photo--about">
+    <img src="img/ken-1200.jpg" srcset="img/ken-700.jpg 700w, img/ken-1200.jpg 1200w" sizes="(min-width: 60rem) 40vw, 100vw" width="1200" height="1800" loading="lazy" alt="Ken Fletcher, smiling, seated at a white table in a navy shirt">
   </figure>
   <div class="about__text">
     <h2 id="about-title">I’m Ken Fletcher</h2>
@@ -174,7 +193,7 @@
   <p class="container foot__fine">I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Nothing here is tax or legal advice. Talk with your own tax advisor and intermediary about your exchange. Equal Housing Opportunity.</p>
 </footer>
 
-<script src="site.js?v=c30a5e1" defer></script>
+<script src="site.js?v=p4" defer></script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
