@@ -62,20 +62,23 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     const css = getComputedStyle(document.documentElement);
     const ink = css.getPropertyValue('--color-ink').trim() || '#344e41', gold = css.getPropertyValue('--color-accent').trim() || '#d4a73c';
+    map.setView([39.79, -86.15], 11);
     const group = L.geoJSON(window.INDY_AREAS, { style: { color: ink, weight: 1.5, opacity: 0.7, fillColor: ink, fillOpacity: 0.06 } }).addTo(map);
     group.eachLayer((l) => { layers[l.feature.properties.i] = l; l.bindTooltip(l.feature.properties.name, { className: 'map__name', direction: 'top', sticky: true }); l.on('click', () => show(l.feature.properties.i, true)); });
-    map.fitBounds(group.getBounds(), { padding: [12, 12] });
+    if (window.INDY_RING) { const ll = window.INDY_RING.map(([lon, lat]) => [lat, lon]); map.fitBounds(L.latLngBounds(ll), { padding: [8, 8] }); L.polyline(ll, { color: gold, weight: 5, opacity: 0.9, interactive: false }).addTo(map); L.marker(ll[3], { interactive: false, icon: L.divIcon({ className: 'map__ringtag', html: 'I 465', iconSize: null }) }).addTo(map); group.bringToFront(); }
+    else map.fitBounds(group.getBounds(), { padding: [12, 12] });
     layers.on = (i) => layers.forEach((l, k) => { l.setStyle(k === i ? { color: gold, weight: 3, opacity: 1, fillColor: gold, fillOpacity: 0.35 } : { color: ink, weight: 1.5, opacity: 0.7, fillColor: ink, fillOpacity: 0.06 }); if (k === i) l.bringToFront(); });
   }
   let i = 0, timer = null, paused = false;
-  const paint = (n) => { items.forEach((li, k) => li.classList.toggle('is-on', k === n)); if (layers.on) layers.on(n); };
+  const desc = box.querySelector('.hoods__desc');
+  const paint = (n) => { items.forEach((li, k) => { li.classList.toggle('is-on', k === n); li.querySelector('button')?.setAttribute('aria-pressed', String(k === n)); }); if (desc) desc.textContent = items[n].querySelector('button')?.dataset.desc || ''; if (layers.on) layers.on(n); };
   const show = (n, user) => {
     if (user) { paused = true; clearInterval(timer); timer = null; }
     i = n;
-    if (still || user) { word.textContent = items[i].textContent; paint(i); return; }
+    if (still || user) { word.textContent = items[i].textContent.trim(); paint(i); return; }
     word.classList.add('is-out');
     setTimeout(() => {
-      word.textContent = items[i].textContent;
+      word.textContent = items[i].textContent.trim();
       word.classList.remove('is-out'); word.classList.add('is-in'); paint(i);
       requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove('is-in')));
     }, 420);
@@ -84,7 +87,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   paint(0);
   if (still) return;
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !timer && !paused) timer = setInterval(() => show((i + 1) % items.length), 2400);
+    if (e.isIntersecting && !timer && !paused) timer = setInterval(() => show((i + 1) % items.length), 5000);
     else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
   }).observe(box);
 })();

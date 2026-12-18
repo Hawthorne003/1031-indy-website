@@ -6,8 +6,8 @@
  * waive 58 word count: the owner asked for the 1031 explainer and the case for Indianapolis on this page
  * waive F4 two filled buttons: gold is the signup action, green is the booking action; the owner named both as the page's goals
  * unslop review (heydamir/unslop, CC BY 4.0): weights 400 to 600, gold only on signup, the key date and the clock, no trailing periods on heads */
-@import url("./tokens.css?v=p9");
-@import url("./base.css?v=p9");
+@import url("./tokens.css?v=p10");
+@import url("./base.css?v=p10");
 
 body { font-size: 1.0625rem; }
 .skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -183,10 +183,17 @@ h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
 .map__canvas .leaflet-control-attribution { font-size: 10px; }
 .map__name { background: var(--color-night); color: var(--color-night-ink); border: 0; border-radius: 999px; padding: var(--space-3xs) var(--space-sm); font: 600 var(--text-xs) var(--font-body); box-shadow: none; }
 .map__name::before { display: none; }
+.map__ringtag { background: var(--color-accent); color: var(--color-accent-ink); border-radius: 999px; padding: var(--space-3xs) var(--space-xs); font: 600 var(--text-xs) var(--font-outlier); white-space: nowrap; transform: translate(-50%, -130%); }
 .map figcaption { font-size: var(--text-xs); color: var(--color-muted); }
 .hoods__list button { all: unset; cursor: pointer; border-radius: 4px; }
 .hoods__list button:hover { color: var(--color-ink); }
 .hoods__list button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.intro__who { display: grid; gap: var(--space-2xs); }
+.intro__name { justify-self: start; font: 600 var(--text-2xl) / 1.15 var(--font-display); font-stretch: 112%; letter-spacing: var(--tracking-display); color: var(--color-ink); padding-inline: var(--space-2xs); background: linear-gradient(transparent 58%, color-mix(in oklch, var(--color-accent) 55%, transparent) 58%, color-mix(in oklch, var(--color-accent) 55%, transparent) 92%, transparent 92%); }
+.intro__role { font-size: var(--text-sm); color: var(--color-muted); }
+.hoods__desc { min-height: 4.8em; color: var(--color-ink-2); max-width: 46ch; }
+.hoods__list li.is-on { font-weight: 600; }
+.hoods__list li.is-on button { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 0 0 var(--space-2xs) var(--color-accent); }
 .hoods__hint { font-size: var(--text-xs); color: var(--color-muted); }
 @media (max-width: 60rem) { .hoods { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .map__canvas { height: 360px; } }
 

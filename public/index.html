@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..700;1,100..125,400..700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="site.css?v=p9">
+<link rel="stylesheet" href="site.css?v=p10">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -52,7 +52,8 @@
 
 <section class="intro container" aria-label="Your exchange clock">
   <div class="intro__text">
-    <p class="intro__lead">I’m Ken Fletcher. I find and close Indianapolis rentals for investors in a 1031, with your short list ready the day your sale closes.</p>
+    <p class="intro__who"><span class="intro__name">Ken Fletcher</span><span class="intro__role">Real estate agent, Roots Realty Co. / @properties Indiana. Based in Indianapolis.</span></p>
+    <p class="intro__lead">I find and close Indianapolis rentals for investors in a 1031, with your short list ready the day your sale closes.</p>
     <ul class="intro__points">
       <li><span>Before</span>Buildings walked and numbers run while your sale is pending</li>
       <li><span>Day 45</span>A written list with backups, never a scramble</li>
@@ -152,19 +153,20 @@
     <div class="hoods__text">
       <p class="hoods__label" id="hoods-title">Where I look first</p>
       <p class="hoods__now" aria-hidden="true"><span class="hoods__word">Downtown</span></p>
+      <p class="hoods__desc" id="hoods-desc">The core commercial district: offices, the Mile Square, Mass Ave, the arenas and the convention center. Denser, mixed use buildings, and where most small commercial and mixed use deals sit.</p>
       <ul class="hoods__list">
-        <li class="is-on"><button type="button" data-i="0">Downtown</button></li>
-        <li><button type="button" data-i="1">Old Northside</button></li>
-        <li><button type="button" data-i="2">Fountain Square</button></li>
-        <li><button type="button" data-i="3">Bates Hendricks</button></li>
-        <li><button type="button" data-i="4">Near Eastside</button></li>
-        <li><button type="button" data-i="5">Mapleton Fall Creek</button></li>
-        <li><button type="button" data-i="6">Meridian Kessler</button></li>
-        <li><button type="button" data-i="7">Broad Ripple</button></li>
-        <li><button type="button" data-i="8">Rocky Ripple</button></li>
-        <li><button type="button" data-i="9">Speedway</button></li>
+        <li class="is-on"><button type="button" data-i="0" data-desc="The core commercial district: offices, the Mile Square, Mass Ave, the arenas and the convention center. Denser, mixed use buildings, and where most small commercial and mixed use deals sit." aria-pressed="true">Downtown</button></li>
+        <li><button type="button" data-i="1" data-desc="A historic district just north of downtown with large Victorian era homes on generous city lots. Expect older systems and historic district review on exterior changes, and I price both in." aria-pressed="false">Old Northside</button></li>
+        <li><button type="button" data-i="2" data-desc="Right next to downtown on the southeast side, with a walkable core of restaurants, music venues and shops, and the Cultural Trail running in on Virginia Avenue." aria-pressed="false">Fountain Square</button></li>
+        <li><button type="button" data-i="3" data-desc="South of downtown with quick access to I 65 and I 70, the Eli Lilly campus, and the downtown arenas. Mostly older houses and doubles on a tight street grid." aria-pressed="false">Bates Hendricks</button></li>
+        <li><button type="button" data-i="4" data-desc="A big stretch of residential real estate east of downtown with a lot of doubles and small multifamily. Condition and price swing block to block, so building by building numbers matter here." aria-pressed="false">Near Eastside</button></li>
+        <li><button type="button" data-i="5" data-desc="North of downtown along Fall Creek, with larger older homes and some apartment buildings. Where I often find good value on entry compared with the neighborhoods just north." aria-pressed="false">Mapleton Fall Creek</button></li>
+        <li><button type="button" data-i="6" data-desc="An established north side area of large older homes on big lots along Meridian Street, including the Indiana Governor’s Residence. Higher entry prices and steady demand." aria-pressed="false">Meridian Kessler</button></li>
+        <li><button type="button" data-i="7" data-desc="A walkable village on the north side with its own shops, restaurants and nightlife along Broad Ripple Avenue, plus the Monon Trail and the Central Canal towpath." aria-pressed="false">Broad Ripple</button></li>
+        <li><button type="button" data-i="8" data-desc="A small town tucked between the White River and the Central Canal near Butler University, with bigger lots if you want a little more land. Parts sit in the flood plain, so we check flood zones early." aria-pressed="false">Rocky Ripple</button></li>
+        <li><button type="button" data-i="9" data-desc="Its own town on the west side, home of the Indianapolis Motor Speedway, with a rebuilt Main Street of restaurants and shops. A west side option that out of state investors already know by name." aria-pressed="false">Speedway</button></li>
       </ul>
-      <p class="hoods__hint">Tap a name to see it on the map.</p>
+      <p class="hoods__hint">Tap a name to stop on it. The gold loop is I 465.</p>
     </div>
     <figure class="map">
       <div class="map__canvas" id="hood-map" role="img" aria-label="Street map of Indianapolis outlining Downtown, Old Northside, Fountain Square, Bates Hendricks, Near Eastside, Mapleton Fall Creek, Meridian Kessler, Broad Ripple, Rocky Ripple, and Speedway"></div>
@@ -311,7 +313,7 @@
 </footer>
 
 <script src="vendor/leaflet/leaflet.js" defer></script>
-<script src="areas.js?v=p9" defer></script>
-<script src="site.js?v=p9" defer></script>
+<script src="areas.js?v=p10" defer></script>
+<script src="site.js?v=p10" defer></script>
 </body>
 </html>
