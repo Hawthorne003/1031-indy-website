@@ -1,0 +1,19 @@
+# 1031 Indy website
+
+Ken Fletcher's site for investors doing 1031 exchanges into Indianapolis. Plain HTML and CSS in `public/`, hosted on Netlify (`netlify.toml` publishes `public/`).
+
+## Design
+- Use the Hallmark skill in `.claude/skills/hallmark` for any new page. Its Floor rules bind; run `node .claude/skills/hallmark/scripts/sloplint.mjs public/index.html public/site.css --genre editorial` before handing back.
+- Tokens live in `public/tokens.css`: limestone paper, deep navy ink, caution flag yellow accent. Archivo at 125 width for headlines, Public Sans for body, JetBrains Mono for dates and numbers only.
+- The deadline track (day 0, 45, 180) is the visual idea. No stock photos: photo slots stay empty until Ken supplies his own.
+
+## Copy rules
+- First person as Ken. Direct, warm, candid, local. No em dashes and no hyphens in copy.
+- Never invent numbers, reviews, client stories, or market stats. Use a dashed `.fill` blank instead.
+- Avoid: guaranteed, passive, tax free, can't lose, hot market.
+- Every public page shows Ken's name and Roots Realty Co. / @properties Indiana, and notes he is not a qualified intermediary, CPA, or attorney where exchange rules appear.
+- Fair housing: describe neighborhoods by buildings and streets, never by who lives there.
+
+## Open items
+- Signup forms have `data-endpoint=""`; swap in the beehiiv embed when connected.
+- Blanks: Ken's photos (hero, walkthrough, neighborhood), neighborhood notes, proof points, license number.
