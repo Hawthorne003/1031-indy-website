@@ -33,3 +33,41 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   input.closest('form').addEventListener('submit', (e) => e.preventDefault());
   paint();
 })();
+
+// How I work: the building rises one floor per stage when it scrolls into view, then loops. Reduced motion shows it built.
+(() => {
+  const bld = document.querySelector('.bld');
+  if (!bld) return;
+  const steps = [...document.querySelectorAll('.steps__list li')];
+  const set = (n) => { bld.dataset.step = n; steps.forEach((li, i) => li.classList.toggle('is-on', i === n)); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { bld.classList.add('is-still'); set(2); return; }
+  let timer = null, n = -1;
+  const tick = () => { n = n >= 2 ? -1 : n + 1; set(n); timer = setTimeout(tick, n === 2 ? 3600 : n === -1 ? 700 : 1500); };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !timer) tick();
+    else if (!e.isIntersecting && timer) { clearTimeout(timer); timer = null; n = -1; set(-1); }
+  }, { threshold: 0.35 }).observe(bld);
+})();
+
+// Neighborhood ticker: one name at a time, every 2 seconds while on screen. Names only.
+(() => {
+  const box = document.querySelector('.hoods');
+  if (!box) return;
+  const word = box.querySelector('.hoods__word'), items = [...box.querySelectorAll('.hoods__list li')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0, timer = null;
+  const next = () => {
+    i = (i + 1) % items.length;
+    word.classList.add('is-out');
+    setTimeout(() => {
+      word.textContent = items[i].textContent;
+      word.classList.remove('is-out'); word.classList.add('is-in');
+      items.forEach((li, k) => li.classList.toggle('is-on', k === i));
+      requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove('is-in')));
+    }, 420);
+  };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !timer) timer = setInterval(next, 2000);
+    else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+  }).observe(box);
+})();

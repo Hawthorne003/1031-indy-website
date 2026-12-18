@@ -20,3 +20,4 @@ Ken Fletcher's site for investors doing 1031 exchanges into Indianapolis. Plain 
 - Photos in `public/img/` are Ken's (house photos shot by him; metadata stripped; house number and name signs on the brick house blurred). Never label a house with an address or neighborhood unless Ken gives one.
 - Blanks: bio, deal count, years, review, deal stories, license number, phone, office address.
 - Cache: GitHub Pages caches files for about 10 minutes. After changing CSS or JS, bump the `?v=` on the links in `public/index.html` and the imports in `public/site.css`, or visitors get new HTML with old styles.
+- The building illustration in #how is generated isometric SVG (brick #a4503a); it animates on view and shows built under reduced motion. Neighborhood ticker lists names only (fair housing).
