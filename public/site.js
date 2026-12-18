@@ -49,26 +49,42 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   }, { threshold: 0.35 }).observe(bld);
 })();
 
-// Neighborhood ticker: one name at a time, every 2 seconds while on screen. Names only.
+// Neighborhood ticker and street map: one area at a time, outlined on the map. Names only, no rankings.
 (() => {
   const box = document.querySelector('.hoods');
   if (!box) return;
-  const word = box.querySelector('.hoods__word'), items = [...box.querySelectorAll('.hoods__list li')], map = box.querySelector('.map');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let i = 0, timer = null;
-  const next = () => {
-    i = (i + 1) % items.length;
+  const word = box.querySelector('.hoods__word'), items = [...box.querySelectorAll('.hoods__list li')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let layers = [], map = null;
+  const el = document.getElementById('hood-map');
+  if (el && window.L && window.INDY_AREAS) {
+    map = L.map(el, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: true, attributionControl: true, zoomSnap: 0.25 });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    const css = getComputedStyle(document.documentElement);
+    const ink = css.getPropertyValue('--color-ink').trim() || '#344e41', gold = css.getPropertyValue('--color-accent').trim() || '#d4a73c';
+    const group = L.geoJSON(window.INDY_AREAS, { style: { color: ink, weight: 1.5, opacity: 0.7, fillColor: ink, fillOpacity: 0.06 } }).addTo(map);
+    group.eachLayer((l) => { layers[l.feature.properties.i] = l; l.bindTooltip(l.feature.properties.name, { className: 'map__name', direction: 'top', sticky: true }); l.on('click', () => show(l.feature.properties.i, true)); });
+    map.fitBounds(group.getBounds(), { padding: [12, 12] });
+    layers.on = (i) => layers.forEach((l, k) => { l.setStyle(k === i ? { color: gold, weight: 3, opacity: 1, fillColor: gold, fillOpacity: 0.35 } : { color: ink, weight: 1.5, opacity: 0.7, fillColor: ink, fillOpacity: 0.06 }); if (k === i) l.bringToFront(); });
+  }
+  let i = 0, timer = null, paused = false;
+  const paint = (n) => { items.forEach((li, k) => li.classList.toggle('is-on', k === n)); if (layers.on) layers.on(n); };
+  const show = (n, user) => {
+    if (user) { paused = true; clearInterval(timer); timer = null; }
+    i = n;
+    if (still || user) { word.textContent = items[i].textContent; paint(i); return; }
     word.classList.add('is-out');
     setTimeout(() => {
       word.textContent = items[i].textContent;
-      word.classList.remove('is-out'); word.classList.add('is-in');
-      items.forEach((li, k) => li.classList.toggle('is-on', k === i));
-      if (map) map.dataset.i = i;
+      word.classList.remove('is-out'); word.classList.add('is-in'); paint(i);
       requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove('is-in')));
     }, 420);
   };
+  items.forEach((li, k) => li.querySelector('button')?.addEventListener('click', () => show(k, true)));
+  paint(0);
+  if (still) return;
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !timer) timer = setInterval(next, 2200);
+    if (e.isIntersecting && !timer && !paused) timer = setInterval(() => show((i + 1) % items.length), 2400);
     else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
   }).observe(box);
 })();

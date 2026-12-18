@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..700;1,100..125,400..700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=p8">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="site.css?v=p9">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -57,12 +58,15 @@
       <li><span>Day 45</span>A written list with backups, never a scramble</li>
       <li><span>Day 180</span>Inspections, title, closing, and a local manager lined up</li>
     </ul>
-    <p class="intro__sub">Set your sale closing date on the clock to see your two deadlines.</p>
+    <a class="btn intro__cta" href="https://calendly.com/ken-atpropertiesind">Book a call with Ken</a>
   </div>
 
   <aside class="clockcard" aria-labelledby="clock-title">
     <div class="clockcard__head">
-      <h2 id="clock-title">Your exchange clock</h2>
+      <div class="clockcard__titles">
+        <h2 id="clock-title">Your exchange clock</h2>
+        <p class="clockcard__sub">Set your sale closing date to see your day 45 and day 180 deadlines.</p>
+      </div>
       <form class="clockcard__form" novalidate>
         <label for="close-date">Sale closes</label>
         <input id="close-date" name="close" type="date">
@@ -149,18 +153,22 @@
       <p class="hoods__label" id="hoods-title">Where I look first</p>
       <p class="hoods__now" aria-hidden="true"><span class="hoods__word">Downtown</span></p>
       <ul class="hoods__list">
-        <li class="is-on">Downtown</li>
-        <li>Old Northside</li>
-        <li>Fountain Square</li>
-        <li>Bates Hendricks</li>
-        <li>Near Eastside</li>
-        <li>Mapleton Fall Creek</li>
-        <li>Speedway</li>
+        <li class="is-on"><button type="button" data-i="0">Downtown</button></li>
+        <li><button type="button" data-i="1">Old Northside</button></li>
+        <li><button type="button" data-i="2">Fountain Square</button></li>
+        <li><button type="button" data-i="3">Bates Hendricks</button></li>
+        <li><button type="button" data-i="4">Near Eastside</button></li>
+        <li><button type="button" data-i="5">Mapleton Fall Creek</button></li>
+        <li><button type="button" data-i="6">Meridian Kessler</button></li>
+        <li><button type="button" data-i="7">Broad Ripple</button></li>
+        <li><button type="button" data-i="8">Rocky Ripple</button></li>
+        <li><button type="button" data-i="9">Speedway</button></li>
       </ul>
+      <p class="hoods__hint">Tap a name to see it on the map.</p>
     </div>
-    <figure class="map" data-i="0">
-      <svg class="map__svg" viewBox="0 0 520 400" role="img" aria-label="Schematic map of Indianapolis marking Downtown, Old Northside, Fountain Square, Bates Hendricks, Near Eastside, Mapleton Fall Creek, and Speedway"><rect class="map__ring" x="0" y="0" width="520" height="400" rx="8"/><path class="map__river" d="M470.6,-192.5 Q389.9,-87.5 336.1,-35.0 Q282.3,17.5 255.5,87.5 Q228.6,157.5 246.0,213.5 Q263.5,269.5 251.4,336.0 Q239.3,402.5 220.5,472.5 Q201.7,542.5 188.2,595.0 L174.8,647.5"/><path class="map__road" d="M-67.2,-210.0 L161.3,52.5 L287.7,220.5 L363.0,255.5 L510.9,437.5 L605.0,612.5"/><path class="map__road" d="M-121.0,507.5 L215.1,350.0 L309.2,304.5 L363.0,255.5 L470.6,220.5 L820.1,210.0"/><ellipse class="map__oval" cx="108.9" cy="175.0" rx="12" ry="22"/><text class="map__note" x="188.2" y="105.0">I 65</text><text class="map__note" x="107.6" y="394.0">I 70</text><text class="map__note" x="206.4" y="185.5" text-anchor="end">White River</text><g class="map__spot" data-i="0"><rect class="map__area" x="295.6" y="250.5" width="38" height="38" rx="4"/><circle class="map__dot" cx="314.6" cy="269.5" r="3.5"/><text class="map__label" x="314.6" y="237.5" text-anchor="middle">Downtown</text></g><g class="map__spot" data-i="1"><circle class="map__area" cx="336.1" cy="206.5" r="24"/><circle class="map__dot" cx="336.1" cy="206.5" r="3.5"/><text class="map__label" x="336.1" y="174.5" text-anchor="middle">Old Northside</text></g><g class="map__spot" data-i="2"><circle class="map__area" cx="368.4" cy="325.5" r="24"/><circle class="map__dot" cx="368.4" cy="325.5" r="3.5"/><text class="map__label" x="368.4" y="293.5" text-anchor="middle">Fountain Square</text></g><g class="map__spot" data-i="3"><circle class="map__area" cx="317.3" cy="346.5" r="24"/><circle class="map__dot" cx="317.3" cy="346.5" r="3.5"/><text class="map__label" x="317.3" y="314.5" text-anchor="middle">Bates Hendricks</text></g><g class="map__spot" data-i="4"><circle class="map__area" cx="422.2" cy="241.5" r="24"/><circle class="map__dot" cx="422.2" cy="241.5" r="3.5"/><text class="map__label" x="422.2" y="209.5" text-anchor="middle">Near Eastside</text></g><g class="map__spot" data-i="5"><circle class="map__area" cx="336.1" cy="101.5" r="24"/><circle class="map__dot" cx="336.1" cy="101.5" r="3.5"/><text class="map__label" x="336.1" y="69.5" text-anchor="middle">Mapleton Fall Creek</text></g><g class="map__spot" data-i="6"><circle class="map__area" cx="72.6" cy="175.0" r="24"/><circle class="map__dot" cx="72.6" cy="175.0" r="3.5"/><text class="map__label" x="72.6" y="143.0" text-anchor="middle">Speedway</text></g></svg>
-      <figcaption>Schematic, not to scale. Areas are approximate.</figcaption>
+    <figure class="map">
+      <div class="map__canvas" id="hood-map" role="img" aria-label="Street map of Indianapolis outlining Downtown, Old Northside, Fountain Square, Bates Hendricks, Near Eastside, Mapleton Fall Creek, Meridian Kessler, Broad Ripple, Rocky Ripple, and Speedway"></div>
+      <figcaption>Outlines are approximate. Boundaries: City of Indianapolis open data and US Census.</figcaption>
     </figure>
   </div>
 </section>
@@ -302,6 +310,8 @@
   <p class="container foot__fine">I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Nothing here is tax or legal advice. Talk with your own tax advisor and intermediary about your exchange. Equal Housing Opportunity.</p>
 </footer>
 
-<script src="site.js?v=p8" defer></script>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="areas.js?v=p9" defer></script>
+<script src="site.js?v=p9" defer></script>
 </body>
 </html>
