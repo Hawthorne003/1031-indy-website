@@ -53,7 +53,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
 (() => {
   const box = document.querySelector('.hoods');
   if (!box) return;
-  const word = box.querySelector('.hoods__word'), items = [...box.querySelectorAll('.hoods__list li')];
+  const word = box.querySelector('.hoods__word'), items = [...box.querySelectorAll('.hoods__list li')], map = box.querySelector('.map');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let i = 0, timer = null;
   const next = () => {
@@ -63,11 +63,12 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
       word.textContent = items[i].textContent;
       word.classList.remove('is-out'); word.classList.add('is-in');
       items.forEach((li, k) => li.classList.toggle('is-on', k === i));
+      if (map) map.dataset.i = i;
       requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove('is-in')));
     }, 420);
   };
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !timer) timer = setInterval(next, 2000);
+    if (e.isIntersecting && !timer) timer = setInterval(next, 2200);
     else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
   }).observe(box);
 })();
