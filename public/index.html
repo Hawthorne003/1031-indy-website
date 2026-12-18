@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ken Fletcher | 1031 Indy, exchanges into Indianapolis</title>
-<meta name="description" content="Ken Fletcher helps investors exchange into Indianapolis rental property, with a short list ready on day 0. Roots Realty Co. / @properties Indiana.">
+<meta name="description" content="Ken Fletcher helps investors exchange into Indianapolis rental property. How a 1031 works, why Indianapolis, and a short list ready on day 0. Roots Realty Co. / @properties Indiana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=p4">
+<link rel="stylesheet" href="site.css?v=p5">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -17,8 +17,8 @@
 <header class="nav container">
   <a class="wordmark" href="./">Ken Fletcher <span>1031 Indy</span></a>
   <nav aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#short-list">Short list</a>
+    <a href="#basics">How a 1031 works</a>
+    <a href="#why-indy">Why Indianapolis</a>
     <a href="#about">About</a>
     <a href="#letter">RE: Indy</a>
   </nav>
@@ -32,17 +32,26 @@
     <img src="img/house-brick-2400.jpg" srcset="img/house-brick-1400.jpg 1400w, img/house-brick-2400.jpg 2400w" sizes="100vw" width="2400" height="1600" alt="A red brick Victorian house with a slate tower behind an iron fence, under big trees" fetchpriority="high">
   </figure>
   <div class="hero__over container">
-    <h1 id="hero-title">Your 1031 into Indianapolis, on&nbsp;time</h1>
+    <div class="hero__panel">
+      <h1 id="hero-title">Your 1031 into Indianapolis, on&nbsp;time</h1>
+      <p class="hero__lead">Get RE: Indy, my monthly letter on Indianapolis rentals for exchange investors.</p>
+      <form class="signup signup--hero" data-endpoint="" novalidate>
+        <label class="visually-hidden" for="hero-email">Email address</label>
+        <div class="signup__row">
+          <input id="hero-email" name="email" type="email" autocomplete="email" required placeholder="Your email">
+          <button class="btn btn--accent" type="submit">Get RE: Indy</button>
+        </div>
+        <p class="signup__help" id="hero-email-help" aria-live="polite"></p>
+      </form>
+      <a class="textlink textlink--light" href="https://calendly.com/ken-atpropertiesind">Already selling? Book a call with me</a>
+    </div>
   </div>
 </section>
 
-<section class="intro container" aria-label="Start here">
+<section class="intro container" aria-label="Your exchange clock">
   <div class="intro__text">
-    <p class="intro__lead">I’m Ken Fletcher. I find and close Indianapolis rentals for investors in an exchange, with your short list ready the day your sale closes.</p>
-    <div class="hero__actions">
-      <a class="btn" href="#short-list">Start your short list</a>
-      <a class="textlink" href="#how">How it works</a>
-    </div>
+    <p class="intro__lead">I’m Ken Fletcher. I find and close Indianapolis rentals for investors in a 1031, with your short list ready the day your sale closes.</p>
+    <p class="intro__sub">Set your sale closing date and see the two deadlines that run your exchange.</p>
   </div>
 
   <aside class="clockcard" aria-labelledby="clock-title">
@@ -63,69 +72,102 @@
     <div class="clockcard__agent">
       <img class="avatar" src="img/ken-face-160.jpg" width="48" height="48" alt="">
       <p><strong>Ken Fletcher</strong> Roots Realty Co. / @properties Indiana</p>
+      <a class="btn btn--small btn--accent clockcard__cta" href="https://calendly.com/ken-atpropertiesind">Book a call</a>
     </div>
   </aside>
 </section>
 
-<section class="how" id="how" aria-labelledby="how-title">
-  <div class="how__stick">
-    <div class="container how__inner">
-      <div class="how__head">
-        <h2 id="how-title">Day 45 comes fast</h2>
-        <p>It’s a quarter of the way to day 180, so my search starts before your sale closes.</p>
-      </div>
-      <div class="how__counter" aria-hidden="true"><span class="how__day">Day 180</span></div>
-      <div class="track" aria-hidden="true">
-        <div class="track__pre"></div>
-        <div class="track__bar"><div class="track__fill"></div></div>
-        <span class="track__mark track__mark--0">0</span>
-        <span class="track__mark track__mark--45">45</span>
-        <span class="track__mark track__mark--180">180</span>
-      </div>
-      <ol class="stages">
-        <li class="stage">
-          <p class="stage__when">Before day 0</p>
-          <h3>Start before you sell</h3>
-          <p>While your sale is pending, I walk buildings and run real numbers.</p>
-        </li>
-        <li class="stage">
-          <p class="stage__when">Day 0 to 45</p>
-          <h3>Pick and identify</h3>
-          <p>Video walkthroughs of the short list, then your identification in writing, on time.</p>
-        </li>
-        <li class="stage">
-          <p class="stage__when">Day 45 to 180</p>
-          <h3>Inspect and close</h3>
-          <p>Inspections, title, closing, and an introduction to a local property manager.</p>
-        </li>
-      </ol>
+<section class="basics" id="basics" aria-labelledby="basics-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="basics-title">How a 1031 exchange works</h2>
+      <p>Sell an investment property, buy another, and push the capital gains tax down the road. Six rules run the whole thing.</p>
     </div>
+    <ol class="rules">
+      <li><h3>It defers the tax</h3><p>An exchange postpones capital gains tax. It doesn’t erase it.</p></li>
+      <li><h3>Investment for investment</h3><p>Rentals and business real estate qualify. Your own home doesn’t. Like kind is broad: a single rental can become a fourplex.</p></li>
+      <li><h3><span class="rules__day">Day 45</span> Identify</h3><p>From the day your sale closes, you have 45 calendar days to name your replacement property in writing. Usually up to three.</p></li>
+      <li><h3><span class="rules__day">Day 180</span> Close</h3><p>You have 180 days from the same start to close. The 180 include the 45, and weekends and holidays count.</p></li>
+      <li><h3>Hands off the money</h3><p>Your sale proceeds go to a qualified intermediary. You never touch them.</p></li>
+      <li><h3>Buy equal or greater</h3><p>To defer all the gain, reinvest all net proceeds into equal or greater value. Cash you keep is called boot and is generally taxable.</p></li>
+    </ol>
+    <p class="basics__fine">General rules, not advice for your situation. I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Confirm your plan with your own tax advisor and intermediary. Source: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips">IRS, like kind exchanges</a>.</p>
   </div>
 </section>
 
-<section class="ground" aria-labelledby="ground-title">
-  <div class="container ground__head">
-    <h2 id="ground-title">I walk the streets you’re buying on</h2>
-    <p>I shot these houses myself, on Indianapolis blocks. When you’re out of state, I’m your eyes on the building, the block, and the condition.</p>
+<section class="why container" aria-labelledby="why-title">
+  <div class="section-head">
+    <h2 id="why-title">Why investors exchange</h2>
   </div>
-  <div class="ground__photos">
+  <div class="why__grid">
+    <div><h3>Keep your whole equity working</h3><p>Money that would have gone to tax stays in real estate, so the next property starts bigger.</p></div>
+    <div><h3>Trade up or consolidate</h3><p>Turn a single rental into a fourplex, or several scattered houses into one building you can manage.</p></div>
+    <div><h3>Move to a market that fits</h3><p>Sell where prices are high and buy where the income makes more sense for you.</p></div>
+  </div>
+</section>
+
+<section class="indy" id="why-indy" aria-labelledby="indy-title">
+  <div class="container indy__grid">
+    <div class="section-head indy__head">
+      <h2 id="indy-title">Why Indianapolis</h2>
+      <p>My honest take, with the tradeoffs.</p>
+    </div>
+    <ul class="indy__list">
+      <li><h3>Your equity goes further</h3><p>Coming from a higher priced market, your equity can often buy more units here. I show you the real numbers on every property, not the listing’s.</p></li>
+      <li><h3>Property tax with a ceiling</h3><p>Indiana caps property tax bills at 2% of assessed value for residential rentals and 3% for commercial property. <a href="https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Circuit-Breaker-Caps.pdf">State fact sheet</a></p></li>
+      <li><h3>Older buildings, real tradeoffs</h3><p>Much of what I buy has character and age. That means repairs, and I price them in before you commit.</p></li>
+      <li><h3>Someone on the ground</h3><p>I walk the building and the block, film it for you, and stay with it through inspections, title, and closing.</p></li>
+    </ul>
+  </div>
+  <div class="indy__photos">
     <figure><img src="img/house-italianate-1600.jpg" srcset="img/house-italianate-900.jpg 900w, img/house-italianate-1600.jpg 1600w" sizes="(min-width: 60rem) 50vw, 100vw" width="1600" height="1066" loading="lazy" alt="A two story red brick Italianate house with tall arched windows and orange daylilies in the yard"></figure>
     <figure><img src="img/house-orange-1600.jpg" srcset="img/house-orange-900.jpg 900w, img/house-orange-1600.jpg 1600w" sizes="(min-width: 60rem) 50vw, 100vw" width="1600" height="1067" loading="lazy" alt="An orange frame Victorian house with yellow trim and a spindle porch on a tree lined street"></figure>
+  </div>
+  <p class="container indy__caption">Photos I took on Indianapolis streets.</p>
+</section>
+
+<section class="steps container" id="how" aria-labelledby="steps-title">
+  <div class="section-head">
+    <h2 id="steps-title">How I work your clock</h2>
+    <p>The search starts before your sale closes, so day 45 isn’t a scramble.</p>
+  </div>
+  <ol class="steps__list">
+    <li><p class="steps__when">Before day 0</p><h3>Start before you sell</h3><p>While your sale is pending, I walk buildings and run real numbers.</p></li>
+    <li><p class="steps__when">Day 0 to 45</p><h3>Pick and identify</h3><p>Video walkthroughs of your short list, then your identification in writing, on time.</p></li>
+    <li><p class="steps__when">Day 45 to 180</p><h3>Inspect and close</h3><p>Inspections, title, closing, and an introduction to a local property manager.</p></li>
+  </ol>
+</section>
+
+<section class="letterband" aria-labelledby="band-title">
+  <div class="container letterband__inner">
+    <div>
+      <h2 id="band-title">Get RE: Indy before your clock starts</h2>
+      <p>Once a month: Indianapolis market data and multifamily opportunities, with my take. One email, no fluff.</p>
+    </div>
+    <form class="signup" data-endpoint="" novalidate>
+      <label class="visually-hidden" for="band-email">Email address</label>
+      <div class="signup__row">
+        <input id="band-email" name="email" type="email" autocomplete="email" required placeholder="Your email">
+        <button class="btn btn--accent" type="submit">Subscribe</button>
+      </div>
+      <p class="signup__help" id="band-email-help" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
 <section class="list container" id="short-list" aria-labelledby="list-title">
   <div class="list__text">
-    <h2 id="list-title">Start your short list</h2>
-    <p>Tell me what you’re selling and what you want next. I reply myself.</p>
+    <h2 id="list-title">Already selling? Let’s talk</h2>
+    <p>Book a call, or tell me what you’re selling and what you want next. I reply myself.</p>
+    <a class="btn" href="https://calendly.com/ken-atpropertiesind">Book a call with Ken</a>
     <ul class="list__points">
       <li>Duplexes, small multifamily, small commercial</li>
       <li>Fountain Square, Bates Hendricks, Mapleton Fall Creek, Near Eastside</li>
       <li>Video walkthroughs and real numbers on every property</li>
     </ul>
-    <a class="textlink" href="https://calendly.com/ken-atpropertiesind">Rather talk? Book a call</a>
   </div>
   <form class="lead" name="short-list" method="POST" data-endpoint="" novalidate>
+    <p class="lead__title">Or send me the details</p>
     <div class="lead__grid">
       <label>First name<input name="name" autocomplete="given-name" required></label>
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -133,7 +175,7 @@
       <label>Your sale<select name="timing"><option value="">Pick one</option><option>Not listed yet</option><option>Under contract</option><option>Already closed</option></select></label>
       <label class="lead__wide">Looking for<select name="target"><option value="">Pick one</option><option>Duplex</option><option>Small multifamily</option><option>Small commercial</option><option>Not sure yet</option></select></label>
     </div>
-    <button class="btn" type="submit">Send to Ken</button>
+    <button class="btn btn--quiet" type="submit">Send to Ken</button>
     <p class="lead__help" id="lead-help" aria-live="polite"></p>
   </form>
 </section>
@@ -150,21 +192,10 @@
       <div><dt>Deals</dt><dd><span class="fill">Real count</span></dd></div>
       <div><dt>In Indianapolis</dt><dd><span class="fill">Years</span></dd></div>
     </dl>
-  </div>
-</section>
-
-<section class="proof container" aria-labelledby="proof-title">
-  <h2 id="proof-title" class="proof__title">Different markets, same clock</h2>
-  <div class="proof__grid">
     <blockquote class="review">
       <p><span class="fill">A real client review, word for word, with permission</span></p>
       <footer><span class="fill">Reviewer name</span></footer>
     </blockquote>
-    <ul class="deals">
-      <li><span class="deals__n">01</span><span class="fill">Deal story, shared with permission</span></li>
-      <li><span class="deals__n">02</span><span class="fill">Deal story, shared with permission</span></li>
-      <li><span class="deals__n">03</span><span class="fill">Deal story, shared with permission</span></li>
-    </ul>
   </div>
 </section>
 
@@ -174,27 +205,25 @@
   <div class="container foot__top">
     <div>
       <h2 class="foot__title">RE: Indy</h2>
-      <p class="foot__sub">Once a month: Indianapolis market data and multifamily opportunities, with my take.</p>
+      <p class="foot__sub">Monthly Indianapolis market data and multifamily opportunities, with my take.</p>
     </div>
     <form class="signup" data-endpoint="" novalidate>
       <label class="visually-hidden" for="letter-email">Email address</label>
       <div class="signup__row">
-        <input id="letter-email" name="email" type="email" autocomplete="email" required placeholder="Email address">
-        <button class="btn btn--light" type="submit">Subscribe</button>
+        <input id="letter-email" name="email" type="email" autocomplete="email" required placeholder="Your email">
+        <button class="btn btn--accent" type="submit">Subscribe</button>
       </div>
       <p class="signup__help" id="letter-email-help" aria-live="polite"></p>
     </form>
   </div>
   <div class="container foot__cols">
     <div><p class="foot__head">Ken Fletcher</p><span>Roots Realty Co. / @properties Indiana</span><span>Indiana license <span class="fill">number</span></span><span class="fill">Office address</span></div>
-    <div><p class="foot__head">Start here</p><a href="#short-list">Start your short list</a><a href="https://calendly.com/ken-atpropertiesind">Book a call</a><a href="#how">How it works</a></div>
+    <div><p class="foot__head">Start here</p><a href="https://calendly.com/ken-atpropertiesind">Book a call</a><a href="#basics">How a 1031 works</a><a href="#why-indy">Why Indianapolis</a></div>
     <div><p class="foot__head">Connect</p><a href="mailto:ken@atpropertiesind.com">ken@atpropertiesind.com</a><span class="fill">Phone</span></div>
   </div>
   <p class="container foot__fine">I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Nothing here is tax or legal advice. Talk with your own tax advisor and intermediary about your exchange. Equal Housing Opportunity.</p>
 </footer>
 
-<script src="site.js?v=p4" defer></script>
-<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="site.js?v=p5" defer></script>
 </body>
 </html>
