@@ -51,11 +51,11 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     const phase = v < 0 ? 'pre' : v <= 45 ? 'id' : 'close';
     box.style.setProperty('--fill', `${(Math.max(v, 0) / 210) * 100}%`);
     const text = v < 0 ? 'Before your sale closes'
-      : v === 0 ? 'Day 0: the clock starts'
-      : v === 45 ? 'Day 45: identification due'
-      : v === 180 ? 'Day 180: closing deadline'
-      : v < 45 ? `Day ${v}: ${45 - v} days left to identify`
-      : `Day ${v}: ${180 - v} days left to close`;
+      : v === 0 ? 'Day 0: sale closes'
+      : v === 45 ? 'Day 45: identify today'
+      : v === 180 ? 'Day 180: close today'
+      : v < 45 ? `Day ${v}: ${45 - v} days to identify`
+      : `Day ${v}: ${180 - v} days to close`;
     if (day.textContent !== text) { day.textContent = text; range.setAttribute('aria-valuetext', text); }
     phases.forEach((el) => { const off = el.dataset.phase !== phase; if (el.hidden !== off) el.hidden = off; });
     if (street) {
@@ -65,7 +65,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     }
   };
   let raf = null, last = 0, pos = Number(range.value), hold = 0, handed = false, seen = false;
-  const SPEED = 9; // days per second: before day 0 to day 180 in about 23 seconds
+  const SPEED = 20; // days per second: before day 0 to day 180 in about 11 seconds
   const tick = (t) => {
     const dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t;
     if (hold > 0) { hold -= dt; if (hold <= 0 && pos >= MAX) { pos = MIN; } }
