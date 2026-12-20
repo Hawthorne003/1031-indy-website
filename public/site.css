@@ -6,8 +6,8 @@
  * waive 58 word count: the owner asked for the 1031 explainer and the case for Indianapolis on this page
  * waive F4 two filled buttons: gold is the signup action, green is the booking action; the owner named both as the page's goals
  * unslop review (heydamir/unslop, CC BY 4.0): weights 400 to 600, gold only on signup, the key date and the clock, no trailing periods on heads */
-@import url("./tokens.css?v=p12");
-@import url("./base.css?v=p12");
+@import url("./tokens.css?v=p13");
+@import url("./base.css?v=p13");
 
 body { font-size: 1.0625rem; }
 .skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -84,7 +84,7 @@ h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
 .intro__points span { font: 500 var(--text-xs) / 1.9 var(--font-outlier); color: var(--color-fern); }
 @media (max-width: 60rem) { .intro { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-2xl); } }
 
-.clockcard { background: var(--color-night); color: var(--color-night-ink); border-radius: 20px; padding: var(--space-xl); display: grid; gap: var(--space-lg); box-shadow: 0 24px 48px -28px color-mix(in oklch, var(--color-ink) 70%, transparent); }
+.clockcard { container-type: inline-size; background: var(--color-night); color: var(--color-night-ink); border-radius: 20px; padding: var(--space-xl); display: grid; gap: var(--space-lg); box-shadow: 0 24px 48px -28px color-mix(in oklch, var(--color-ink) 70%, transparent); }
 .clockcard h2 { font-family: var(--font-display); font-stretch: 112%; font-size: var(--text-2xl); font-weight: 600; letter-spacing: var(--tracking-display); color: var(--color-night-ink); max-width: none; }
 .clockcard__titles { display: grid; gap: var(--space-2xs); flex: 1 1 100%; }
 .clockcard__sub { font-size: var(--text-sm); color: var(--color-night-muted); max-width: 40ch; }
@@ -105,9 +105,8 @@ h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
 .clockcard__track { height: 6px; border-radius: 3px; background: var(--color-night-2); overflow: hidden; color: var(--color-night-ink); }
 .clockcard__track span { display: block; height: 100%; width: 100%; background: var(--color-accent); transform-origin: left center; transform: scaleX(0.25); }
 .clockcard__fine { font-size: var(--text-xs); color: var(--color-night-muted); }
-.clockcard__agent { display: flex; align-items: center; gap: var(--space-md); padding-top: var(--space-md); border-top: 1px solid color-mix(in oklch, var(--color-night-ink) 14%, transparent); font-size: var(--text-sm); color: var(--color-night-muted); }
-.clockcard__cta { margin-left: auto; }
-@media (max-width: 30rem) { .clockcard { padding: var(--space-lg); } .clockcard__dates li { grid-template-columns: minmax(0, 1fr) auto; } .clockcard__what { grid-row: 2; grid-column: 1 / -1; } .clockcard__agent { flex-wrap: wrap; } }
+@media (max-width: 30rem) { .clockcard { padding: var(--space-lg); } }
+@container (max-width: 34rem) { .clockcard__dates li { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-2xs); } .clockcard__what { grid-row: 2; grid-column: 1 / -1; } }
 
 /* 1031 basics */
 .basics { background: var(--color-paper-2); padding-block: var(--space-4xl); }
@@ -124,17 +123,37 @@ h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
 
 /* the two deadlines to scale */
 .span180 { background: var(--color-night); color: var(--color-night-ink); border-radius: 16px; padding: var(--space-xl) var(--space-xl) var(--space-lg); margin-bottom: var(--space-md); display: grid; gap: var(--space-lg); }
+.span180__top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); flex-wrap: wrap; }
 .span180__title { font: 500 var(--text-sm) var(--font-outlier); color: var(--color-night-muted); }
-.span180__bar { position: relative; height: 10px; border-radius: 5px; background: var(--color-night-2); margin-inline: 6px; }
-.span180__fill { position: absolute; inset: 0 auto 0 0; width: 25%; border-radius: 5px; background: var(--color-accent); }
+.span180__readout { font: 500 var(--text-md) var(--font-outlier); font-variant-numeric: tabular-nums; color: var(--color-accent); }
+.span180__track { position: relative; height: 28px; display: grid; align-items: center; }
+.span180__bar { position: relative; height: 10px; border-radius: 5px; background: var(--color-night-2); }
+.span180__pre { position: absolute; inset: 0 auto 0 0; width: 14.2857%; border-radius: 5px 0 0 5px; background: repeating-linear-gradient(135deg, color-mix(in oklch, var(--color-sage) 55%, transparent) 0 4px, transparent 4px 9px); }
+.span180__fill { position: absolute; top: 0; bottom: 0; left: 14.2857%; width: var(--fill, 0%); background: var(--color-accent); }
 .span180__mark { position: absolute; top: 50%; left: var(--at); width: 18px; height: 18px; border-radius: 50%; background: var(--color-night); border: 3px solid var(--color-sage); transform: translate(-50%, -50%); }
-.span180__mark--key { border-color: var(--color-accent); background: var(--color-accent); }
-.span180__stops { list-style: none; margin: 0; padding: 0; position: relative; height: 5.5rem; }
-.span180__stops li { position: absolute; left: var(--at); top: 0; display: grid; gap: var(--space-2xs); max-width: 15rem; font-size: var(--text-sm); color: var(--color-night-muted); }
+.span180__mark--key { border-color: var(--color-accent); }
+.span180__range { position: absolute; top: 0; left: -14px; width: calc(100% + 28px); height: 28px; margin: 0; padding: 0; min-height: 0; background: transparent; border: 0; -webkit-appearance: none; appearance: none; cursor: grab; }
+.span180__range:active { cursor: grabbing; }
+.span180__range::-webkit-slider-runnable-track { height: 28px; background: transparent; }
+.span180__range::-moz-range-track { height: 28px; background: transparent; }
+.span180__range::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; background: var(--color-accent); border: 4px solid var(--color-night-ink); box-shadow: 0 2px 8px color-mix(in oklch, var(--color-ink) 45%, transparent); }
+.span180__range::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; background: var(--color-accent); border: 4px solid var(--color-night-ink); box-shadow: 0 2px 8px color-mix(in oklch, var(--color-ink) 45%, transparent); }
+.span180__range:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 14px; }
+.span180__stops { list-style: none; margin: 0; padding: 0; position: relative; height: 4.5rem; }
+.span180__stops li { position: absolute; left: var(--at); top: 0; }
+.span180__stops li:first-child { left: 0; }
 .span180__stops li:last-child { left: auto; right: 0; text-align: right; }
+.span180__stops li:not(:first-child):not(:last-child) { transform: translateX(-0.4em); }
+.span180__stops button { display: grid; gap: var(--space-2xs); padding: 0; border: 0; background: none; color: var(--color-night-muted); font: 400 var(--text-sm) var(--font-body); text-align: inherit; cursor: pointer; }
+.span180__stops button:hover { color: var(--color-night-ink); }
+.span180__stops button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 4px; }
 .span180__num { font: 600 var(--text-3xl) / 1 var(--font-display); font-stretch: 112%; color: var(--color-night-ink); }
+.span180__num--pre { font-size: var(--text-xl); line-height: 1.6; color: var(--color-sage); }
 .span180__stops .is-key .span180__num { color: var(--color-accent); }
-@media (max-width: 40rem) { .span180 { padding: var(--space-lg); } .span180__stops { height: auto; display: grid; gap: var(--space-sm); } .span180__stops li, .span180__stops li:last-child { position: static; text-align: left; max-width: none; grid-template-columns: 4.75rem minmax(0, 1fr); align-items: baseline; } .span180__num { font-size: var(--text-2xl); } }
+.span180__phases { border-top: 1px solid color-mix(in oklch, var(--color-night-ink) 14%, transparent); padding-top: var(--space-lg); min-height: 9rem; }
+.span180__phase h3 { font: 600 var(--text-lg) var(--font-body); color: var(--color-night-ink); margin-bottom: var(--space-xs); }
+.span180__phase p { color: var(--color-night-muted); max-width: 70ch; }
+@media (max-width: 40rem) { .span180 { padding: var(--space-lg); } .span180__stops { height: 3.75rem; } .span180__stops button > span:not(.span180__num) { display: none; } .span180__num { font-size: var(--text-xl); } .span180__stops li:first-child { display: none; } .span180__phases { min-height: 13rem; } }
 
 /* why exchange */
 .why { padding-block: var(--space-3xl); background: var(--color-night); color: var(--color-night-ink); }
