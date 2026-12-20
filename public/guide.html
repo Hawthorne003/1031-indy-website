@@ -8,22 +8,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..700;1,100..125,400..700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="site.css?v=p14">
+<link rel="stylesheet" href="site.css?v=p15">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav container">
-  <a class="wordmark" href="./">Ken Fletcher <span>1031indy.com</span></a>
-  <nav aria-label="Main">
-    <a href="#basics">The rules</a>
+<header class="navbar">
+  <div class="nav container">
+    <a class="wordmark" href="./">Ken Fletcher <span>1031indy.com</span></a>
+    <nav aria-label="Main">
+    <a href="#basics">How it works</a>
+    <a href="#identify">Identifying</a>
     <a href="#why-indy">Why Indianapolis</a>
-    <a href="#neighborhoods">Neighborhoods</a>
     <a href="#faq">FAQ</a>
-  </nav>
-  <a class="btn btn--small" href="https://calendly.com/ken-atpropertiesind">Book a call</a>
+    <a href="https://reindy.beehiiv.com/">RE: Indy</a>
+    </nav>
+    <a class="btn btn--small" href="https://calendly.com/ken-atpropertiesind">Book a call</a>
+  </div>
 </header>
 
 <main id="main">
@@ -31,12 +33,12 @@
 <section class="ghero container" aria-labelledby="ghero-title">
   <p class="ghero__eyebrow">The 1031 guide</p>
   <h1 id="ghero-title">Exchanging into Indianapolis</h1>
-  <p class="ghero__lead">What I walk investors through on a first call: the rules, who this fits, the numbers, and the neighborhoods. Read it before your sale closes.</p>
+  <p class="ghero__lead">What I walk investors through on a first call: the rules in order, how to identify property, who this fits, and why Indianapolis. Read it before your sale closes.</p>
   <ol class="ghero__toc">
-    <li><a href="#basics"><span>01</span>The six rules</a></li>
-    <li><a href="#from"><span>02</span>Where investors come from</a></li>
-    <li><a href="#why-indy"><span>03</span>Why Indianapolis</a></li>
-    <li><a href="#neighborhoods"><span>04</span>Neighborhoods</a></li>
+    <li><a href="#basics"><span>01</span>How it works</a></li>
+    <li><a href="#identify"><span>02</span>Identifying property</a></li>
+    <li><a href="#from"><span>03</span>Where investors come from</a></li>
+    <li><a href="#why-indy"><span>04</span>Why Indianapolis</a></li>
     <li><a href="#faq"><span>05</span>Questions</a></li>
   </ol>
 </section>
@@ -45,17 +47,47 @@
   <div class="container">
     <div class="section-head">
       <h2 id="basics-title">How a 1031 exchange works</h2>
-      <p>Sell an investment property, buy another, and push the capital gains tax down the road. Six rules run the whole thing. <a class="textlink" href="./#how">Try the clock</a></p>
+      <p>You sell an investment property, buy another, and defer the capital gains tax. Defer, not erase: the gain carries into the new property. Here is the whole thing in order.</p>
     </div>
-    <ol class="rules">
-      <li><h3>It defers the tax</h3><p>An exchange postpones capital gains tax. It doesn’t erase it.</p></li>
-      <li><h3>Investment for investment</h3><p>Rentals and business real estate qualify. Your own home doesn’t. Like kind is broad: a single rental can become a fourplex.</p></li>
-      <li><h3><span class="rules__day">Day 45</span> Identify</h3><p>From the day your sale closes, you have 45 calendar days to name your replacement property in writing. Usually up to three.</p></li>
-      <li><h3><span class="rules__day">Day 180</span> Close</h3><p>You have 180 days from the same start to close. The 180 include the 45, and weekends and holidays count.</p></li>
-      <li><h3>Hands off the money</h3><p>Your sale proceeds go to a qualified intermediary. You never touch them.</p></li>
-      <li><h3>Buy equal or greater</h3><p>To defer all the gain, reinvest all net proceeds into equal or greater value. Cash you keep is called boot and is generally taxable.</p></li>
-    </ol>
-    <p class="basics__fine">General rules, not advice for your situation. I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Confirm your plan with your own tax advisor and intermediary. Source: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips">IRS, like kind exchanges</a>.</p>
+    <div class="basics__grid">
+      <ul class="facts">
+        <li><h3>What qualifies</h3><p>Real property held for investment or business use, traded for the same. Your own home doesn’t count.</p></li>
+        <li><h3>Like kind is broad</h3><p>Any investment real estate for any other. A single rental can become a fourplex, or a duplex can become a small commercial building.</p></li>
+        <li><h3>Hands off the money</h3><p>Your sale proceeds go to a qualified intermediary, who holds them until you buy. If the money reaches you, the exchange is off.</p></li>
+        <li><h3>Calendar days</h3><p>Weekends and holidays count. Neither deadline moves for a weekend.</p></li>
+      </ul>
+      <ol class="tline">
+        <li><p class="tline__day">Before day 0</p><h3>Set it up before you sell</h3><p>Hire a qualified intermediary before your sale closes, and make sure your sale contract says it’s part of an exchange. Ask your CPA what you need to reinvest. This is also when I start your search, so the short list is ready.</p></li>
+        <li><p class="tline__day">Day 0</p><h3>Your sale closes</h3><p>The proceeds go straight to your intermediary and both clocks start the same day.</p></li>
+        <li><p class="tline__day">Day 1 to 45</p><h3>Pick and identify</h3><p>Name your replacement property in a written, signed document delivered to your intermediary. Describe it clearly, usually by street address or legal description. You can revoke and replace a pick in writing any time before day 45.</p></li>
+        <li class="is-key"><p class="tline__day">Day 45</p><h3>Your list locks</h3><p>After midnight on day 45, you can only buy from what you named. Anything you already closed on by day 45 counts as identified.</p></li>
+        <li><p class="tline__day">Day 46 to 180</p><h3>Close on what you named</h3><p>Inspections, financing, appraisal, title, and closing. If one property falls through, a backup on your list keeps the exchange alive.</p></li>
+        <li class="is-key"><p class="tline__day">Day 180</p><h3>The last day to close</h3><p>Or your tax return due date for the year you sold, if that comes first. Selling late in the year? Your CPA may need to file an extension to get the full 180 days.</p></li>
+      </ol>
+    </div>
+
+    <div class="ident" id="identify" aria-labelledby="ident-title">
+      <div class="ident__head">
+        <h2 id="ident-title">Three ways to identify property</h2>
+        <p>Your day 45 list has to fit at least one of these. Most investors use the first.</p>
+      </div>
+      <ol class="ident__list">
+        <li><p class="ident__tag">The common one</p><h3>Three property rule</h3><p>Name up to three properties of any value. You can buy one, two, or all three.</p><p class="ident__eg">Example: name a fourplex and two duplexes, then close on whichever works best.</p></li>
+        <li><p class="ident__tag">More picks</p><h3>200 percent rule</h3><p>Name more than three, as long as their combined value is no more than twice what you sold.</p><p class="ident__eg">Example: sell for $500,000, and you can name any number of properties adding up to $1,000,000 or less.</p></li>
+        <li><p class="ident__tag">Rarely used</p><h3>95 percent rule</h3><p>Name any number at any total value, but you then have to buy at least 95 percent of everything you named. One deal falling through can sink it.</p><p class="ident__eg">Talk to your intermediary before using this one.</p></li>
+      </ol>
+      <p class="ident__warn">Go past the three property and 200 percent limits without meeting the 95 percent rule, and it’s treated as if you identified nothing.</p>
+    </div>
+
+    <div class="defer">
+      <h2 class="defer__title">To defer all of the gain</h2>
+      <ul class="defer__list">
+        <li><h3>Buy equal or greater</h3><p>Your replacement should cost at least as much as what you sold, after selling costs.</p></li>
+        <li><h3>Reinvest all the cash</h3><p>Every dollar of net proceeds goes into the new property. Cash you keep is called boot and is generally taxable.</p></li>
+        <li><h3>Replace the debt</h3><p>If you paid off a loan when you sold, replace it with a new loan or with added cash of your own. A smaller loan can count as boot too.</p></li>
+      </ul>
+    </div>
+    <p class="basics__fine">General rules, not advice for your situation. I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Confirm your plan with your own tax advisor and intermediary. Sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips">IRS, like kind exchanges</a>; <a href="https://www.law.cornell.edu/cfr/text/26/1.1031(k)-1">Treasury Regulation 1.1031(k)-1</a> (identification rules).</p>
   </div>
 </section>
 
@@ -100,31 +132,13 @@
       <li><p class="indy__kick">On site</p><h3>Someone on the ground</h3><p>I walk the building and the block, film it for you, and stay with it through closing.</p></li>
     </ul>
   </div>
-  <div class="container hoods" id="neighborhoods" aria-labelledby="hoods-title">
-    <div class="hoods__text">
-      <p class="hoods__label" id="hoods-title">Where I look first</p>
-      <p class="hoods__now" aria-hidden="true"><span class="hoods__word">Downtown</span></p>
-      <p class="hoods__desc" id="hoods-desc">The core commercial district: offices, the Mile Square, Mass Ave, the arenas and the convention center. Denser, mixed use buildings, and where most small commercial and mixed use deals sit.</p>
-      <ul class="hoods__list">
-        <li class="is-on"><button type="button" data-i="0" data-desc="The core commercial district: offices, the Mile Square, Mass Ave, the arenas and the convention center. Denser, mixed use buildings, and where most small commercial and mixed use deals sit." aria-pressed="true">Downtown</button></li>
-        <li><button type="button" data-i="1" data-desc="A historic district just north of downtown with large Victorian era homes on generous city lots. Expect older systems and historic district review on exterior changes, and I price both in." aria-pressed="false">Old Northside</button></li>
-        <li><button type="button" data-i="2" data-desc="Right next to downtown on the southeast side, with a walkable core of restaurants, music venues and shops, and the Cultural Trail running in on Virginia Avenue." aria-pressed="false">Fountain Square</button></li>
-        <li><button type="button" data-i="3" data-desc="South of downtown with quick access to I 65 and I 70, the Eli Lilly campus, and the downtown arenas. Mostly older houses and doubles on a tight street grid." aria-pressed="false">Bates Hendricks</button></li>
-        <li><button type="button" data-i="4" data-desc="A big stretch of residential real estate east of downtown with a lot of doubles and small multifamily. Condition and price swing block to block, so building by building numbers matter here." aria-pressed="false">Near Eastside</button></li>
-        <li><button type="button" data-i="5" data-desc="North of downtown along Fall Creek, with larger older homes and some apartment buildings. Where I often find good value on entry compared with the neighborhoods just north." aria-pressed="false">Mapleton Fall Creek</button></li>
-        <li><button type="button" data-i="6" data-desc="An established north side area of large older homes on big lots along Meridian Street, including the Indiana Governor’s Residence. Higher entry prices and steady demand." aria-pressed="false">Meridian Kessler</button></li>
-        <li><button type="button" data-i="7" data-desc="A walkable village on the north side with its own shops, restaurants and nightlife along Broad Ripple Avenue, plus the Monon Trail and the Central Canal towpath." aria-pressed="false">Broad Ripple</button></li>
-        <li><button type="button" data-i="8" data-desc="A small town tucked between the White River and the Central Canal near Butler University, with bigger lots if you want a little more land. Parts sit in the flood plain, so we check flood zones early." aria-pressed="false">Rocky Ripple</button></li>
-        <li><button type="button" data-i="9" data-desc="Its own town on the west side, home of the Indianapolis Motor Speedway, with a rebuilt Main Street of restaurants and shops. A west side option that out of state investors already know by name." aria-pressed="false">Speedway</button></li>
-      </ul>
-      <p class="hoods__hint">Tap a name to jump there on the map. The faint gold loop is I 465.</p>
-    </div>
-    <figure class="map">
-      <div class="map__canvas" id="hood-map" role="img" aria-label="Street map of Indianapolis outlining Downtown, Old Northside, Fountain Square, Bates Hendricks, Near Eastside, Mapleton Fall Creek, Meridian Kessler, Broad Ripple, Rocky Ripple, and Speedway"></div>
-      <figcaption>Outlines are approximate. Boundaries: City of Indianapolis open data and US Census.</figcaption>
-    </figure>
+  <div class="indy__photos">
+    <figure><img src="img/house-italianate-1600.jpg" srcset="img/house-italianate-900.jpg 900w, img/house-italianate-1600.jpg 1600w" sizes="(min-width: 60rem) 50vw, 100vw" width="1600" height="1066" loading="lazy" alt="A two story red brick Italianate house with tall arched windows and orange daylilies in the yard"></figure>
+    <figure><img src="img/house-orange-1600.jpg" srcset="img/house-orange-900.jpg 900w, img/house-orange-1600.jpg 1600w" sizes="(min-width: 60rem) 50vw, 100vw" width="1600" height="1067" loading="lazy" alt="An orange frame Victorian house with yellow trim and a spindle porch on a tree lined street"></figure>
   </div>
+  <p class="container indy__caption">Photos I took on Indianapolis streets.</p>
 </section>
+
 
 <section class="faq container" id="faq" aria-labelledby="faq-title">
   <div class="section-head">
@@ -164,14 +178,12 @@
   </div>
   <div class="container foot__cols">
     <div><p class="foot__head">Ken Fletcher</p><span>Roots Realty Co. / @properties Indiana</span><span>Indiana license RC51100159</span><span>16th Street Real Estate Office</span><span>230 E 16th St, Indianapolis, IN 46202</span><a href="tel:+13174893441">Office 317.489.3441</a></div>
-    <div><p class="foot__head">Start here</p><a href="https://calendly.com/ken-atpropertiesind">Book a call</a><a href="guide.html">The 1031 guide</a><a href="guide.html#basics">How a 1031 works</a><a href="guide.html#neighborhoods">Neighborhoods</a><a href="https://reindy.beehiiv.com/">Read RE: Indy</a></div>
+    <div><p class="foot__head">Start here</p><a href="https://calendly.com/ken-atpropertiesind">Book a call</a><a href="guide.html">The 1031 guide</a><a href="guide.html#basics">How a 1031 works</a><a href="./#neighborhoods">Neighborhoods</a><a href="https://reindy.beehiiv.com/">Read RE: Indy</a></div>
     <div><p class="foot__head">Connect</p><a href="mailto:ken@atpropertiesind.com">ken@atpropertiesind.com</a><span class="fill">Phone</span></div>
   </div>
   <p class="container foot__fine">I’m a real estate agent, not a qualified intermediary, CPA, or attorney. Nothing here is tax or legal advice. Talk with your own tax advisor and intermediary about your exchange. Equal Housing Opportunity.</p>
 </footer>
 
-<script src="vendor/leaflet/leaflet.js" defer></script>
-<script src="areas.js?v=p14" defer></script>
-<script src="site.js?v=p14" defer></script>
+<script src="site.js?v=p15" defer></script>
 </body>
 </html>
