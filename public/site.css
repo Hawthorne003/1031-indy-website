@@ -6,8 +6,8 @@
  * waive 58 word count: the owner asked for the 1031 explainer and the case for Indianapolis on this page
  * waive F4 two filled buttons: gold is the signup action, green is the booking action; the owner named both as the page's goals
  * unslop review (heydamir/unslop, CC BY 4.0): weights 400 to 600, gold only on signup, the key date and the clock, no trailing periods on heads */
-@import url("./tokens.css?v=p11");
-@import url("./base.css?v=p11");
+@import url("./tokens.css?v=p12");
+@import url("./base.css?v=p12");
 
 body { font-size: 1.0625rem; }
 .skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -71,6 +71,8 @@ h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
 .signup--hero input::placeholder { color: var(--color-muted); }
 .signup--hero .btn { min-height: 56px; }
 @media (max-width: 30rem) { .signup__row { flex-direction: column; } }
+.signup--beehiiv { min-height: 56px; }
+.signup--beehiiv iframe { max-width: 100%; }
 
 /* intro and the clock card */
 .intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; padding-block: var(--space-3xl); }
