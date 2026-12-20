@@ -34,12 +34,16 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   paint();
 })();
 
-// Deadline track in How a 1031 works: drag or tap a stop; the text below follows the phase. Day 0 to 180 is to scale, the stretch before day 0 is not.
+// How I work your clock: drag the track or tap a stop; the street and the text follow the phase.
+// Day 0 to 180 is to scale, the stretch before day 0 is not. While on screen and untouched, the clock plays through
+// the three phases on a loop; any touch hands it to the visitor for good. Reduced motion: no playback.
 (() => {
   const box = document.querySelector('.span180');
   if (!box) return;
   const range = box.querySelector('.span180__range'), day = box.querySelector('[data-span="day"]');
   const phases = [...box.querySelectorAll('.span180__phase')];
+  const street = document.querySelector('.st');
+  const stepOf = { pre: 0, id: 1, close: 2 };
   const paint = () => {
     const v = Number(range.value);
     const phase = v < 0 ? 'pre' : v <= 45 ? 'id' : 'close';
@@ -53,25 +57,38 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     day.textContent = text;
     range.setAttribute('aria-valuetext', text);
     phases.forEach((el) => { el.hidden = el.dataset.phase !== phase; });
+    box.dataset.phase = phase;
+    if (street) street.dataset.step = stepOf[phase];
   };
+  let timer = null, raf = null, handed = false;
+  const stop = () => { clearTimeout(timer); cancelAnimationFrame(raf); timer = null; raf = null; };
+  const take = () => { handed = true; stop(); box.classList.add('is-manual'); };
   range.addEventListener('input', paint);
-  box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { range.value = b.dataset.go; paint(); }));
+  ['pointerdown', 'keydown'].forEach((t) => range.addEventListener(t, take));
+  box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { take(); range.value = b.dataset.go; paint(); }));
   paint();
-})();
-
-// How I work: the building rises one floor per stage when it scrolls into view, then loops. Reduced motion shows it built.
-(() => {
-  const bld = document.querySelector('.bld');
-  if (!bld) return;
-  const steps = [...document.querySelectorAll('.steps__list li')];
-  const set = (n) => { bld.dataset.step = n; steps.forEach((li, i) => li.classList.toggle('is-on', i === n)); };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { bld.classList.add('is-still'); set(2); return; }
-  let timer = null, n = -1;
-  const tick = () => { n = n >= 2 ? -1 : n + 1; set(n); timer = setTimeout(tick, n === 2 ? 3600 : n === -1 ? 700 : 1500); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  // stops: [value to glide to, ms to hold there]
+  const script = [[-15, 3200], [30, 3400], [150, 3400]];
+  let i = 0;
+  const glide = (to, ms, done) => {
+    const from = Number(range.value), t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      range.value = Math.round(from + (to - from) * e); paint();
+      if (k < 1) raf = requestAnimationFrame(step); else done();
+    };
+    raf = requestAnimationFrame(step);
+  };
+  const play = () => {
+    const [to, hold] = script[i];
+    glide(to, i === 0 ? 500 : 1400, () => { timer = setTimeout(() => { i = (i + 1) % script.length; play(); }, hold); });
+  };
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !timer) tick();
-    else if (!e.isIntersecting && timer) { clearTimeout(timer); timer = null; n = -1; set(-1); }
-  }, { threshold: 0.35 }).observe(bld);
+    if (handed) return;
+    if (e.isIntersecting && !timer && !raf) play();
+    else if (!e.isIntersecting) stop();
+  }, { threshold: 0.4 }).observe(box);
 })();
 
 // Neighborhood ticker and street map: one area at a time, outlined on the map. Names only, no rankings.
