@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..700;1,100..125,400..700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="site.css?v=p11">
+<link rel="stylesheet" href="site.css?v=p13">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -37,14 +37,10 @@
       <p class="hero__eyebrow">1031indy.com</p>
       <h1 id="hero-title">Your 1031 into Indianapolis, on&nbsp;time</h1>
       <p class="hero__lead">Get RE: Indy, my monthly letter on Indianapolis rentals for exchange investors.</p>
-      <form class="signup signup--hero" data-endpoint="" novalidate>
-        <label class="visually-hidden" for="hero-email">Email address</label>
-        <div class="signup__row">
-          <input id="hero-email" name="email" type="email" autocomplete="email" required placeholder="Your email">
-          <button class="btn btn--accent" type="submit">Get RE: Indy</button>
-        </div>
-        <p class="signup__help" id="hero-email-help" aria-live="polite"></p>
-      </form>
+      <div class="signup signup--beehiiv signup--hero">
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="dea5502c-978f-4995-9215-51aade598fa6"></script>
+        <noscript><a class="btn btn--accent" href="https://reindy.beehiiv.com/subscribe">Get RE: Indy</a></noscript>
+      </div>
       <a class="textlink textlink--light" href="https://calendly.com/ken-atpropertiesind">Already selling? Book a call with me</a>
     </div>
   </div>
@@ -79,10 +75,6 @@
     </ol>
     <div class="clockcard__track" aria-hidden="true"><span></span></div>
     <p class="clockcard__fine">Calendar days, weekends included. Day 180 ends sooner if your tax return is due first. Not tax advice.</p>
-    <div class="clockcard__agent">
-      <p>Want me to start your short list before day 0?</p>
-      <a class="btn btn--small btn--accent clockcard__cta" href="https://calendly.com/ken-atpropertiesind">Book a call</a>
-    </div>
   </aside>
 </section>
 
@@ -93,13 +85,34 @@
       <p>Sell an investment property, buy another, and push the capital gains tax down the road. Six rules run the whole thing.</p>
     </div>
     <div class="span180">
-      <p class="span180__title">The two deadlines, to scale</p>
-      <div class="span180__bar" aria-hidden="true"><span class="span180__fill"></span><span class="span180__mark" style="--at: 0%"></span><span class="span180__mark span180__mark--key" style="--at: 25%"></span><span class="span180__mark" style="--at: 100%"></span></div>
+      <div class="span180__top">
+        <p class="span180__title" id="span-title">Drag the clock. The 45 and 180 are to scale.</p>
+        <p class="span180__readout" aria-live="polite"><span data-span="day">Before day 0</span></p>
+      </div>
+      <div class="span180__track">
+        <div class="span180__bar" aria-hidden="true"><span class="span180__pre"></span><span class="span180__fill"></span><span class="span180__mark" style="--at: 14.2857%"></span><span class="span180__mark span180__mark--key" style="--at: 35.7143%"></span><span class="span180__mark" style="--at: 100%"></span></div>
+        <input class="span180__range" type="range" min="-30" max="180" step="1" value="-15" aria-labelledby="span-title">
+      </div>
       <ol class="span180__stops">
-        <li style="--at: 0%"><span class="span180__num">0</span><span>Your sale closes and the clock starts</span></li>
-        <li style="--at: 25%" class="is-key"><span class="span180__num">45</span><span>Replacement named in writing</span></li>
-        <li style="--at: 100%"><span class="span180__num">180</span><span>Replacement purchase closed</span></li>
+        <li style="--at: 0%"><button type="button" data-go="-15"><span class="span180__num span180__num--pre">Before</span><span>Plan the close</span></button></li>
+        <li style="--at: 14.2857%"><button type="button" data-go="0"><span class="span180__num">0</span><span>Sale closes</span></button></li>
+        <li style="--at: 35.7143%" class="is-key"><button type="button" data-go="45"><span class="span180__num">45</span><span>Identify by</span></button></li>
+        <li style="--at: 100%"><button type="button" data-go="180"><span class="span180__num">180</span><span>Close by</span></button></li>
       </ol>
+      <div class="span180__phases">
+        <div class="span180__phase" data-phase="pre">
+          <h3>Before day 0: plan the close</h3>
+          <p>This is the part most people skip. Your qualified intermediary has to be in place before your sale closes, and your sale contract should say it is part of an exchange. Ask your CPA how much you need to reinvest. Bring me in now too: I start walking buildings and running real numbers so your short list is ready on day 0.</p>
+        </div>
+        <div class="span180__phase" data-phase="id" hidden>
+          <h3>Day 0 to 45: identify</h3>
+          <p>The clock starts the day your sale closes, and weekends count. By day 45 you name your replacement property in writing to your intermediary, usually up to three. I walk your short list on video, check the numbers again, and help you name backups in case one falls through.</p>
+        </div>
+        <div class="span180__phase" data-phase="close" hidden>
+          <h3>Day 45 to 180: close</h3>
+          <p>Your list is locked, so now it is about getting one of them closed. Inspections, financing, title, and closing all happen here, by day 180 or your tax return due date if that comes first. I coordinate on the ground and introduce you to a local property manager before you get the keys.</p>
+        </div>
+      </div>
     </div>
     <ol class="rules">
       <li><h3>It defers the tax</h3><p>An exchange postpones capital gains tax. It doesn’t erase it.</p></li>
@@ -150,7 +163,7 @@
     <ul class="indy__list">
       <li><p class="indy__kick">About 3×</p><h3>Your equity goes further</h3><p>The typical Los Angeles listing asks about three times the typical Indianapolis one. That gap is room for more units.</p></li>
       <li><p class="indy__kick">2% cap</p><h3>Property tax with a ceiling</h3><p>Indiana caps rental property tax bills at 2% of assessed value, 3% for commercial. <a href="https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Circuit-Breaker-Caps.pdf">State fact sheet</a></p></li>
-      <li><p class="indy__kick">Priced in</p><h3>Older buildings, real tradeoffs</h3><p>Much of what I buy has age and character. I price the repairs before you commit.</p></li>
+      <li><p class="indy__kick">Real numbers</p><h3>Honest underwriting, local properties</h3><p>I underwrite every building with real rents, real taxes, and the repairs it needs, not the listing sheet’s numbers.</p></li>
       <li><p class="indy__kick">On site</p><h3>Someone on the ground</h3><p>I walk the building and the block, film it for you, and stay with it through closing.</p></li>
     </ul>
   </div>
@@ -220,14 +233,10 @@
         <h2 id="band-title">RE: Indy, every month</h2>
         <p>Indianapolis market data, the deals I’d underwrite, and my take. Here’s what recent issues covered.</p>
       </div>
-      <form class="signup" data-endpoint="" novalidate>
-        <label class="visually-hidden" for="band-email">Email address</label>
-        <div class="signup__row">
-          <input id="band-email" name="email" type="email" autocomplete="email" required placeholder="Your email">
-          <button class="btn btn--accent" type="submit">Subscribe</button>
-        </div>
-        <p class="signup__help" id="band-email-help" aria-live="polite"></p>
-      </form>
+      <div class="signup signup--beehiiv">
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="dea5502c-978f-4995-9215-51aade598fa6"></script>
+        <noscript><a class="btn btn--accent" href="https://reindy.beehiiv.com/subscribe">Get RE: Indy</a></noscript>
+      </div>
     </div>
     <ul class="issues">
       <li><a href="https://reindy.beehiiv.com/p/re-indy-012"><span class="issues__no">#012, Nov 2026</span><span class="issues__what">Rates may have peaked, employers keep choosing Indy, and eight deals fully underwritten.</span></a></li>
@@ -305,14 +314,10 @@
       <h2 class="foot__title">RE: Indy</h2>
       <p class="foot__sub">Monthly Indianapolis market data and multifamily opportunities, with my take.</p>
     </div>
-    <form class="signup" data-endpoint="" novalidate>
-      <label class="visually-hidden" for="letter-email">Email address</label>
-      <div class="signup__row">
-        <input id="letter-email" name="email" type="email" autocomplete="email" required placeholder="Your email">
-        <button class="btn btn--accent" type="submit">Subscribe</button>
+    <div class="signup signup--beehiiv">
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="dea5502c-978f-4995-9215-51aade598fa6"></script>
+        <noscript><a class="btn btn--accent" href="https://reindy.beehiiv.com/subscribe">Get RE: Indy</a></noscript>
       </div>
-      <p class="signup__help" id="letter-email-help" aria-live="polite"></p>
-    </form>
   </div>
   <div class="container foot__cols">
     <div><p class="foot__head">Ken Fletcher</p><span>Roots Realty Co. / @properties Indiana</span><span>Indiana license <span class="fill">number</span></span><span class="fill">Office address</span></div>
@@ -323,7 +328,7 @@
 </footer>
 
 <script src="vendor/leaflet/leaflet.js" defer></script>
-<script src="areas.js?v=p11" defer></script>
-<script src="site.js?v=p11" defer></script>
+<script src="areas.js?v=p13" defer></script>
+<script src="site.js?v=p13" defer></script>
 </body>
 </html>

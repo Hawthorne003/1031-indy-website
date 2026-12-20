@@ -1,5 +1,5 @@
-// Newsletter and short list forms. The newsletter's data-endpoint stays empty until beehiiv is connected.
-// The short list form's data-endpoint gets a form service URL once Ken picks one.
+// Short list form. Its data-endpoint gets a form service URL once Ken picks one.
+// RE: Indy signups are the beehiiv embed (form dea5502c), not handled here.
 document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   const help = form.querySelector('[aria-live]');
   const fields = [...form.querySelectorAll('input[required]')];
@@ -31,6 +31,31 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   if (!input.value) input.value = iso(new Date());
   input.addEventListener('input', paint);
   input.closest('form').addEventListener('submit', (e) => e.preventDefault());
+  paint();
+})();
+
+// Deadline track in How a 1031 works: drag or tap a stop; the text below follows the phase. Day 0 to 180 is to scale, the stretch before day 0 is not.
+(() => {
+  const box = document.querySelector('.span180');
+  if (!box) return;
+  const range = box.querySelector('.span180__range'), day = box.querySelector('[data-span="day"]');
+  const phases = [...box.querySelectorAll('.span180__phase')];
+  const paint = () => {
+    const v = Number(range.value);
+    const phase = v < 0 ? 'pre' : v <= 45 ? 'id' : 'close';
+    box.style.setProperty('--fill', `${(Math.max(v, 0) / 210) * 100}%`);
+    const text = v < 0 ? 'Before your sale closes'
+      : v === 0 ? 'Day 0: the clock starts'
+      : v === 45 ? 'Day 45: identification due'
+      : v === 180 ? 'Day 180: closing deadline'
+      : v < 45 ? `Day ${v}: ${45 - v} days left to identify`
+      : `Day ${v}: ${180 - v} days left to close`;
+    day.textContent = text;
+    range.setAttribute('aria-valuetext', text);
+    phases.forEach((el) => { el.hidden = el.dataset.phase !== phase; });
+  };
+  range.addEventListener('input', paint);
+  box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { range.value = b.dataset.go; paint(); }));
   paint();
 })();
 
