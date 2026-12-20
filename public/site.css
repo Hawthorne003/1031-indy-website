@@ -182,25 +182,9 @@ h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
 /* how I work: the building rises one floor per stage */
 .st { position: relative; margin: 0; display: grid; gap: var(--space-md); }
 .st__svg { display: block; width: 100%; height: auto; }
-.st__ghost, .st__b, .st__pin, .st__key { transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
-.st__b { transform-box: fill-box; transform-origin: 50% 100%; }
-.st .win { transition: fill var(--dur-long) var(--ease-out); }
-.st__ghost, .st__pin, .st__key { opacity: 0; }
-.js .st__b { opacity: 0; transform: scaleY(0.6); }
-.js .st[data-step="0"] .st__ghost { opacity: 1; }
-.st[data-step="1"] .st__b, .st[data-step="2"] .st__b { opacity: 1; transform: none; }
-.st[data-step="1"] .st__pin, .st[data-step="2"] .st__pin:not([data-b="duplex"]) { opacity: 1; }
-.st[data-step="2"] .st__pin:not([data-b="duplex"]) { opacity: 0.35; }
-.st[data-step="1"] .st__b[data-b="ranch"] { transition-delay: 0ms; }
-.st[data-step="1"] .st__b[data-b="duplex"] { transition-delay: 250ms; }
-.st[data-step="1"] .st__b[data-b="shop"] { transition-delay: 500ms; }
-.st[data-step="2"] .st__b:not([data-b="duplex"]) { opacity: 0.35; }
-.st[data-step="2"] .st__key { opacity: 1; }
-.st[data-step="2"] .st__b[data-b="duplex"] .win { fill: var(--color-accent); }
 .st__cap { position: relative; min-height: 2.25rem; }
 .st__cap span { position: absolute; left: 0; top: 0; padding: var(--space-2xs) var(--space-sm); border-radius: 999px; background: var(--color-night); color: var(--color-night-ink); font: 500 var(--text-xs) var(--font-outlier); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
 .st__cap span.is-gold { background: var(--color-accent); color: var(--color-accent-ink); }
-.st[data-step="0"] .st__cap [data-step="0"], .st[data-step="1"] .st__cap [data-step="1"], .st[data-step="2"] .st__cap [data-step="2"] { opacity: 1; }
 
 
 /* neighborhood ticker and map: names only */
@@ -397,17 +381,6 @@ html { scroll-padding-top: 6rem; }
 .how__title { font: 500 var(--text-sm) var(--font-outlier); letter-spacing: 0.02em; color: var(--color-fern); max-width: none; }
 .how__head p { color: var(--color-ink-2); font-size: var(--text-lead); max-width: 40ch; }
 .how__stage { max-width: 900px; }
-.st__b { transition-delay: 0ms !important; }
-.st__ghost { transition: opacity var(--dur-long) var(--ease-out); }
-.js .st .st__ghost { opacity: 1; }
-.js .st .st__ghost.is-on { opacity: 0; }
-.js .st .st__b.is-on { opacity: 1; transform: none; }
-.st .st__pin.is-on { opacity: 1; }
-.st.is-closed .st__b:not([data-b="double"]) { opacity: 0.35; }
-.st.is-closed .st__pin { opacity: 0.35; }
-.st.is-closed .st__pin[data-i="1"] { opacity: 0; }
-.st.is-closed .st__key { opacity: 1; }
-.st.is-closed .st__b[data-b="double"] .win { fill: var(--color-accent); }
 
 /* reviews: centered swipe carousel */
 .reviews { padding-block: var(--space-3xl); overflow: hidden; }
@@ -470,3 +443,23 @@ html { scroll-padding-top: 6rem; }
 .defer__list p { color: var(--color-ink-2); }
 @media (max-width: 60rem) { .basics__grid, .ident__head, .ident__list, .defer__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .facts { position: static; } .ident { padding: var(--space-lg); } }
 .hoods { padding-top: var(--space-3xl); }
+
+/* Street that builds itself: each piece shows from its data-at day (site.js adds .is-on). */
+.how__stage { max-width: none; padding-inline: 0; }
+.how .st { overflow: hidden; border-radius: 14px 14px 0 0; }
+@media (max-width: 40rem) {
+  .how .st__svg { width: 240%; max-width: none; transform: translateX(calc(var(--pan, 0) * -58.33%)); transition: transform 700ms var(--ease-out); }
+}
+.st .bs { transform-box: fill-box; transition: opacity 420ms var(--ease-out), transform 620ms var(--ease-out); }
+.js .st .bs { opacity: 0; }
+.js .st .bs--rise { transform: scaleY(0); transform-origin: 50% 100%; }
+.js .st .bs--drop { transform: translateY(-18px); }
+.js .st .bs--pop { transform: scale(0.7); transform-origin: 50% 100%; }
+.js .st .bs.is-on { opacity: 1; transform: none; }
+.st .glass, .st .lamp { transition: fill var(--dur-long) var(--ease-out); }
+.js .st__key { opacity: 0; transform: translateY(8px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.js .st.is-closed .st__key { opacity: 1; transform: none; }
+.st.is-closed [data-lot="1"] .glass { fill: url(#glow); }
+.st.is-closed [data-lot="1"] .shine { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .st .bs, .st__key { transition: none; } }
+.how .span180 { border-radius: 0 0 16px 16px; }

@@ -44,8 +44,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   const range = box.querySelector('.span180__range'), day = box.querySelector('[data-span="day"]');
   const phases = [...box.querySelectorAll('.span180__phase')];
   const street = document.querySelector('.st');
-  const parts = street ? ['.st__ghost', '.st__b', '.st__pin'].map((q) => [...street.querySelectorAll(q)]) : [];
-  const builtAt = [2, 14, 26, 38];
+  const pieces = street ? [...street.querySelectorAll('[data-at]')].map((el) => [el, Number(el.dataset.at), el.dataset.until ? Number(el.dataset.until) : Infinity]) : [];
   const MIN = Number(range.min), MAX = Number(range.max);
   const paint = () => {
     const v = Number(range.value);
@@ -60,8 +59,9 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     if (day.textContent !== text) { day.textContent = text; range.setAttribute('aria-valuetext', text); }
     phases.forEach((el) => { const off = el.dataset.phase !== phase; if (el.hidden !== off) el.hidden = off; });
     if (street) {
-      parts.forEach((list) => list.forEach((el) => el.classList.toggle('is-on', v >= builtAt[Number(el.dataset.i)])));
-      street.classList.toggle('is-closed', v >= 170);
+      pieces.forEach(([el, at, until]) => { const on = v >= at && v < until; if (el.classList.contains('is-on') !== on) el.classList.toggle('is-on', on); });
+      street.classList.toggle('is-closed', v >= 175);
+      street.style.setProperty('--pan', (v >= 175 ? 0.28 : Math.min(1, Math.max(0, (v + 20) / 170))).toFixed(3)); // phones: follow the build, then return to the closed double
     }
   };
   let raf = null, last = 0, pos = Number(range.value), hold = 0, handed = false, seen = false;
@@ -80,7 +80,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   ['pointerdown', 'keydown', 'touchstart'].forEach((t) => range.addEventListener(t, take, { passive: true }));
   box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { take(); range.value = b.dataset.go; paint(); }));
   range.value = MIN; pos = MIN; paint();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { range.value = -15; paint(); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { range.value = MAX; paint(); return; }
   new IntersectionObserver(([e]) => {
     if (handed) return;
     if (e.isIntersecting && !raf) { if (!seen) { seen = true; pos = MIN; } raf = requestAnimationFrame(tick); }
