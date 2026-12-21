@@ -485,3 +485,15 @@ html { scroll-padding-top: 6rem; }
   .span180__over .span180__num { font-size: var(--text-sm); }
   .how .span180__phases { padding: var(--space-md) var(--space-md) var(--space-lg); }
 }
+/* Timeline readability (p18): heavier lead, larger day readout, bright short notes on the dark panel. */
+.how__head .how__lead { font: 600 clamp(1.5rem, 1.6vw + 1rem, 2.25rem) / 1.2 var(--font-display); font-stretch: 112%; color: var(--color-night); max-width: 24ch; text-wrap: balance; }
+.span180__over .span180__readout { font: 600 var(--text-lg) / 1.2 var(--font-outlier); font-variant-numeric: tabular-nums; color: var(--color-night); }
+.how .span180__phases { min-height: 8.5rem; }
+.how .span180__phase h3 { font: 600 var(--text-xl) / 1.2 var(--font-display); font-stretch: 112%; color: var(--color-night-ink); margin-bottom: var(--space-xs); }
+.how .span180__phase p { color: var(--color-night-ink); font-size: var(--text-lg); line-height: 1.5; max-width: 46ch; }
+@media (max-width: 40rem) {
+  .span180__over .span180__readout { font-size: var(--text-md); }
+  .how .span180__phase h3 { font-size: var(--text-lg); }
+  .how .span180__phase p { font-size: 1.0625rem; }
+  .how .span180__phases { min-height: 10.5rem; }
+}
